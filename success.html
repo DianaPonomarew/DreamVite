@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Publishing your invitation</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;600;700&display=swap");
+    *{box-sizing:border-box}body{min-height:100vh;margin:0;display:grid;place-items:center;padding:24px;background:#f4f2ee;color:#302d2b;font-family:Inter,Arial,sans-serif}.card{width:min(520px,100%);padding:34px;border:1px solid #ddd7d0;border-radius:10px;background:#fff;text-align:center}.mark{width:48px;height:48px;margin:0 auto 18px;display:grid;place-items:center;border-radius:50%;background:#eaf0ea;color:#4f6754;font-weight:800}.card h1{margin:0;font:600 40px/1 "Cormorant Garamond",Georgia,serif}.card p{color:#716b66;line-height:1.6}.link{display:none;margin-top:20px;padding:13px;border-radius:6px;background:#596b5d;color:#fff;text-decoration:none;font-weight:700;word-break:break-all}.link.visible{display:block}.error{color:#994848}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="mark" id="mark">...</div>
+    <h1 id="title">Publishing your invitation</h1>
+    <p id="message">Payment received. Your personal website is being prepared now.</p>
+    <a class="link" id="link" target="_blank" rel="noopener"></a>
+  </main>
+  <script>
+    const draft = new URLSearchParams(location.search).get("draft");
+    const title = document.getElementById("title");
+    const message = document.getElementById("message");
+    const mark = document.getElementById("mark");
+    const link = document.getElementById("link");
+    async function check() {
+      if (!draft) return fail("Invitation reference is missing.");
+      try {
+        const response = await fetch(`/.netlify/functions/publish-status?draft=${encodeURIComponent(draft)}`);
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Could not check publishing status.");
+        if (result.status === "published") {
+          mark.textContent = "OK"; title.textContent = "Your invitation is live";
+          message.textContent = "Your personal website is ready to share with your guests.";
+          link.href = result.url; link.textContent = result.url; link.classList.add("visible");
+          return;
+        }
+        if (result.status === "failed") return fail(result.error || "Publishing failed.");
+        setTimeout(check, 2500);
+      } catch (error) { setTimeout(check, 3500); }
+    }
+    function fail(text) { mark.textContent = "!"; title.textContent = "We need to check something"; message.textContent = text; message.className = "error"; }
+    check();
+  </script>
+</body>
+</html>
