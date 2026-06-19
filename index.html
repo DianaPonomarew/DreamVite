@@ -31,6 +31,7 @@
     .preview-stage { overflow: auto; padding: 26px; display: grid; place-items: start center; }
     .phone { width: min(410px, 100%); height: calc(100vh - 112px); min-height: 640px; border: 10px solid #242321; border-radius: 34px; overflow: hidden; background: #fff; box-shadow: 0 28px 70px rgba(42,38,34,.2); }
     iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+    .preview-focus { display: none; }
     .editor-head { margin-bottom: 18px; }
     .builder-language { display: flex; gap: 4px; margin-bottom: 15px; }
     .builder-language button { min-width: 43px; height: 32px; border: 1px solid var(--line); border-radius: 5px; color: #625d59; background: #fff; font-size: 11px; font-weight: 700; }
@@ -114,8 +115,10 @@
     .legal-consent { display: flex; align-items: flex-start; gap: 9px; margin: 14px 0; color: #625d59; font-size: 11px; line-height: 1.5; }
     .legal-consent input { width: 18px; min-height: 18px; margin-top: 1px; }
     .legal-consent a, .site-legal a { color: var(--accent); }
-    .site-legal { padding: 13px 20px; border-top: 1px solid var(--line); background: #f7f5f2; text-align: center; font-size: 11px; }
-    .site-legal a { margin: 0 7px; }
+    .site-legal { margin-top: 18px; padding: 22px 18px 26px; border-top: 1px solid var(--line); background: #eeebe5; text-align: center; }
+    .site-legal strong { display: block; margin-bottom: 13px; font: 600 20px/1 "Cormorant Garamond",Georgia,serif; }
+    .site-legal nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; }
+    .site-legal a { color: #514d48; font-size: 12px; font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 3px; }
     .welcome-screen { position: fixed; z-index: 100; inset: 0; overflow-y: auto; background: #f7f4ee; transition: opacity .6s ease, visibility .6s ease; }
     .welcome-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
     .welcome-hero { position: relative; min-height: min(720px,78svh); display: grid; place-items: center; padding: 48px 24px; overflow: hidden; }
@@ -137,6 +140,7 @@
     .benefit p { margin: 0; color: #756e67; font-size: 12px; line-height: 1.6; }
     .welcome-proof { max-width: 760px; margin: 35px auto 0; text-align: center; }
     .welcome-proof p { margin: 0 0 18px; color: #5e5954; line-height: 1.7; }
+    .welcome-legal { width: min(760px,100%); margin: 46px auto -25px; border: 1px solid #ddd6cc; border-radius: 8px; background: #eeebe5; }
     .suggestion-select { margin-bottom: 8px; color: #645f5a; background: #f8f7f5; font-size: 12px; }
     @keyframes welcomeDrift { from { transform: scale(1.01); } to { transform: scale(1.055) translateY(5px); } }
     @media (max-width: 720px) { .benefit-grid { grid-template-columns: 1fr 1fr; } }
@@ -145,16 +149,32 @@
     .centered { text-align: center; }
     .seller-tools { margin-top: 12px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 8px; background: rgba(255,255,255,.55); }
     .seller-tools summary { cursor: pointer; color: #716b66; font-size: 12px; font-weight: 700; }
+    .full-preview { position: fixed; z-index: 150; inset: 0; display: grid; grid-template-rows: 58px 1fr; background: #181817; }
+    .full-preview[hidden] { display: none; }
+    .full-preview-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 18px; color: #fff; background: #242321; }
+    .full-preview-bar strong { font: 600 21px/1 "Cormorant Garamond",Georgia,serif; }
+    .full-preview-bar button { width: 38px; height: 38px; border: 1px solid #55524e; border-radius: 50%; color: #fff; background: transparent; font-size: 23px; }
+    .full-preview iframe { width: min(520px,100%); height: 100%; margin: auto; border: 0; background: #fff; }
     @media (max-width: 980px) {
       .app { grid-template-columns: 1fr; }
       .editor { border-right: 0; }
       .preview-shell { min-height: 780px; }
       .phone { height: 720px; }
+      .preview-focus { position: fixed; z-index: 80; right: 16px; bottom: 16px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 15px; border: 1px solid var(--accent); border-radius: 6px; color: #fff; background: var(--accent); font-weight: 700; box-shadow: 0 10px 30px rgba(42,38,34,.2); }
+      .preview-shell.mobile-full { position: fixed; z-index: 120; inset: 0; min-height: 0; grid-template-rows: 58px 1fr; background: #1e1e1d; }
+      .preview-shell.mobile-full .topbar { color: #fff; border-color: #44413e; background: #242321; }
+      .preview-shell.mobile-full .preview-stage { padding: 0; overflow: hidden; place-items: stretch; }
+      .preview-shell.mobile-full .phone { width: min(520px,100%); height: 100%; min-height: 0; margin: auto; border: 0; border-radius: 0; box-shadow: none; }
+      .preview-shell.mobile-full .preview-focus { position: static; z-index: auto; min-width: 42px; width: 42px; padding: 0; justify-content: center; border-color: #57534f; background: transparent; box-shadow: none; font-size: 0; }
+      .preview-shell.mobile-full .preview-focus::before { content: "×"; font-size: 25px; }
     }
     @media (max-width: 560px) {
       .editor { padding: 16px; }
       .grid, .colors { grid-template-columns: 1fr; }
-      .footer-actions { margin-inline: -16px; padding-inline: 16px; }
+      .footer-actions { position: static; margin: 16px -16px 0; padding: 14px 16px 18px; }
+      .site-legal { margin: 0 -16px; padding: 25px 20px 30px; }
+      .site-legal nav { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+      .site-legal a { min-height: 42px; display: grid; place-items: center; padding: 8px; border: 1px solid #d6d0c7; border-radius: 6px; background: #fff; font-size: 12px; text-decoration: none; }
       .preview-stage { padding: 14px; }
       .phone { width: 100%; min-height: 680px; border-width: 6px; border-radius: 24px; }
     }
@@ -194,6 +214,15 @@
           <p><strong>One payment. No designer fees. No printing. No rebuilding every time a detail changes.</strong><br>DreamVite stays interactive and up to date, so guests can reply, navigate and find everything in one beautiful place.</p>
           <button class="btn" type="button" data-start-creating>Create my DreamVite</button>
         </div>
+        <footer class="site-legal welcome-legal">
+          <strong>Legal information</strong>
+          <nav aria-label="Legal information">
+            <a href="imprint.html">Imprint</a>
+            <a href="privacy.html">Privacy</a>
+            <a href="terms.html">Terms</a>
+            <a href="refund.html">Cancellation &amp; refunds</a>
+          </nav>
+        </footer>
       </div>
     </div>
   </section>
@@ -433,17 +462,13 @@ Your presence would mean more to us than we can say, and we would be so happy to
             <li>The website stays online for 12 months</li>
           </ul>
           <p class="guest-list-explainer">Guests answer directly on the invitation. You can see their names, who is attending and how many seats they need, then download the guest list whenever you like.</p>
+          <button class="btn secondary" type="button" id="openFullPreview">View full invitation</button>
           <label class="legal-consent"><input data-field="legalConsent" type="checkbox"> <span>I agree to the <a href="terms.html" target="_blank">Terms of Service</a> and acknowledge the <a href="privacy.html" target="_blank">Privacy Policy</a>.</span></label>
           <button class="btn purchase" type="button" id="payAndPublish">Pay €29 &amp; publish</button>
           <p class="hint centered">Secure checkout. Your invitation is published automatically after payment.</p>
           <div class="status" id="publishStatus"></div>
           <a class="published-link" id="publishedLink" target="_blank" rel="noopener"></a>
         </div>
-        <details class="seller-tools">
-          <summary>Seller preview tools</summary>
-          <p class="hint">For testing before payment integration is connected.</p>
-          <button class="btn secondary" type="button" id="downloadZip">Download test website ZIP</button>
-        </details>
       </section>
 
       <div class="footer-actions">
@@ -452,10 +477,13 @@ Your presence would mean more to us than we can say, and we would be so happy to
         <button class="btn ghost" type="button" id="resetBuilder">Reset</button>
       </div>
       <footer class="site-legal">
-        <a href="imprint.html" target="_blank">Imprint</a>
-        <a href="privacy.html" target="_blank">Privacy</a>
-        <a href="terms.html" target="_blank">Terms</a>
-        <a href="refund.html" target="_blank">Cancellation &amp; refunds</a>
+        <strong>Legal information</strong>
+        <nav aria-label="Legal information">
+          <a href="imprint.html" target="_blank">Imprint</a>
+          <a href="privacy.html" target="_blank">Privacy</a>
+          <a href="terms.html" target="_blank">Terms</a>
+          <a href="refund.html" target="_blank">Cancellation &amp; refunds</a>
+        </nav>
       </footer>
     </aside>
 
@@ -463,12 +491,20 @@ Your presence would mean more to us than we can say, and we would be so happy to
       <div class="topbar">
         <span class="brand">Live preview</span>
         <span class="save-state" id="saveState">Saved locally</span>
+        <button class="preview-focus" type="button" id="toggleMobilePreview">View preview</button>
       </div>
       <div class="preview-stage">
         <div class="phone"><iframe id="preview" title="Wedding invitation preview"></iframe></div>
       </div>
     </section>
   </div>
+  <section class="full-preview" id="fullPreview" hidden>
+    <div class="full-preview-bar">
+      <strong>Full invitation preview</strong>
+      <button type="button" id="closeFullPreview" aria-label="Close preview">&times;</button>
+    </div>
+    <iframe id="fullPreviewFrame" title="Full invitation preview"></iframe>
+  </section>
 
   <script src="builder-config.js"></script>
   <script src="vendor/jszip.min.js"></script>
@@ -606,6 +642,9 @@ Your presence would mean more to us than we can say, and we would be so happy to
       "Choose a dress-code suggestion...":"Dresscode-Formulierung auswählen...", "Formal and refined":"Formal und elegant", "Garden formal":"Garden Formal", "Cocktail attire":"Cocktail-Kleidung",
       "Question style":"Stil der Frage", "Choose a question...":"Frage auswählen...", "Will you be there?":"Seid ihr dabei?", "Can we save you a place?":"Dürfen wir euch einen Platz reservieren?", "Will you celebrate with us?":"Feiert ihr mit uns?",
       "A downloadable QR code for cards and signs":"Ein QR-Code zum Herunterladen für Karten und Schilder", "I agree to the":"Ich akzeptiere die", "Terms of Service":"Nutzungsbedingungen", "and acknowledge the":"und habe die", "Privacy Policy":"Datenschutzerklärung", "Imprint":"Impressum", "Privacy":"Datenschutz", "Terms":"AGB", "Cancellation & refunds":"Widerruf & Erstattung",
+      "Legal information":"Rechtliche Informationen",
+      "View full invitation":"Komplette Einladung ansehen", "Full invitation preview":"Vollständige Einladungsvorschau", "Close preview":"Vorschau schließen",
+      "View preview":"Vorschau ansehen",
       "One payment. No designer fees. No printing. No rebuilding every time a detail changes.":"Einmal zahlen. Keine Designagentur. Keine Druckkosten. Kein Neubeginn bei jeder Änderung.", "DreamVite stays interactive and up to date, so guests can reply, navigate and find everything in one beautiful place.":"DreamVite bleibt interaktiv und aktuell: Gäste können antworten, navigieren und alle Informationen an einem schönen Ort finden."
     });
     Object.assign(builderTranslations.es, {
@@ -617,6 +656,9 @@ Your presence would mean more to us than we can say, and we would be so happy to
       "Choose a dress-code suggestion...":"Elegir un código de vestimenta...", "Formal and refined":"Formal y elegante", "Garden formal":"Formal de jardín", "Cocktail attire":"Vestimenta de cóctel",
       "Question style":"Estilo de la pregunta", "Choose a question...":"Elegir una pregunta...", "Will you be there?":"¿Estaréis allí?", "Can we save you a place?":"¿Os reservamos un lugar?", "Will you celebrate with us?":"¿Celebraréis con nosotros?",
       "A downloadable QR code for cards and signs":"Un código QR descargable para tarjetas y carteles", "I agree to the":"Acepto los", "Terms of Service":"Términos de servicio", "and acknowledge the":"y reconozco la", "Privacy Policy":"Política de privacidad", "Imprint":"Aviso legal", "Privacy":"Privacidad", "Terms":"Términos", "Cancellation & refunds":"Cancelación y reembolsos",
+      "Legal information":"Información legal",
+      "View full invitation":"Ver invitación completa", "Full invitation preview":"Vista previa completa", "Close preview":"Cerrar vista previa",
+      "View preview":"Ver vista previa",
       "One payment. No designer fees. No printing. No rebuilding every time a detail changes.":"Un solo pago. Sin costes de diseñador, impresión ni rehacerlo todo con cada cambio.", "DreamVite stays interactive and up to date, so guests can reply, navigate and find everything in one beautiful place.":"DreamVite se mantiene interactivo y actualizado para que los invitados respondan y encuentren todo en un solo lugar."
     });
     Object.assign(builderTranslations.ru, {
@@ -628,6 +670,9 @@ Your presence would mean more to us than we can say, and we would be so happy to
       "Choose a dress-code suggestion...":"Выберите формулировку дресс-кода...", "Formal and refined":"Формально и элегантно", "Garden formal":"Садовый формальный стиль", "Cocktail attire":"Коктейльный стиль",
       "Question style":"Стиль вопроса", "Choose a question...":"Выберите вопрос...", "Will you be there?":"Вы будете с нами?", "Can we save you a place?":"Зарезервировать для вас место?", "Will you celebrate with us?":"Вы будете праздновать с нами?",
       "A downloadable QR code for cards and signs":"QR-код для скачивания, открыток и табличек", "I agree to the":"Я принимаю", "Terms of Service":"Условия использования", "and acknowledge the":"и ознакомлен(а) с", "Privacy Policy":"Политикой конфиденциальности", "Imprint":"Выходные данные", "Privacy":"Конфиденциальность", "Terms":"Условия", "Cancellation & refunds":"Отмена и возвраты",
+      "Legal information":"Правовая информация",
+      "View full invitation":"Посмотреть всё приглашение", "Full invitation preview":"Полный предпросмотр", "Close preview":"Закрыть предпросмотр",
+      "View preview":"Открыть предпросмотр",
       "One payment. No designer fees. No printing. No rebuilding every time a detail changes.":"Один платёж. Без расходов на дизайнера, печать и переделку при каждом изменении.", "DreamVite stays interactive and up to date, so guests can reply, navigate and find everything in one beautiful place.":"DreamVite остаётся интерактивным и актуальным, чтобы гости могли ответить и найти всё в одном месте."
     });
     const suggestionValues = {
@@ -1015,6 +1060,7 @@ ${rsvp}
 </main><footer class="footer">${esc(config.firstName)} &amp; ${esc(config.secondName)}</footer>
 <script>
 const music=document.querySelector("audio"),musicButton=document.querySelector(".music");if(music&&musicButton){let primed=false;const play=async()=>{try{if(!primed){music.currentTime=${Number(config.musicStart)||0};primed=true}await music.play();musicButton.textContent="II"}catch(e){}};musicButton.addEventListener("click",()=>{if(music.paused)play();else{music.pause();musicButton.textContent="\\u266b"}});document.querySelector(".open").addEventListener("click",play)}
+document.querySelector(".open")?.addEventListener("click",()=>window.parent.postMessage({type:"dreamvite-open-invitation"},"*"));
 document.querySelector(".copy-iban")?.addEventListener("click",async e=>{try{await navigator.clipboard.writeText(e.currentTarget.dataset.iban);e.currentTarget.textContent="Copied"}catch(error){}});
 const form=document.querySelector(".rsvp form");if(form){form.addEventListener("submit",async e=>{e.preventDefault();const body=new URLSearchParams(new FormData(form));try{const response=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body.toString()});if(!response.ok)throw new Error();form.hidden=true;document.querySelector(".thanks").hidden=false}catch(error){form.submit()}})}
 const translations=${JSON.stringify(activeTranslations)};function setLanguage(lang){const dict=translations[lang]||translations.en;document.documentElement.lang=lang;document.querySelectorAll("[data-t]").forEach(node=>{const value=dict[node.dataset.t];if(value)node.textContent=value});document.querySelectorAll("[data-lang]").forEach(button=>button.classList.toggle("active",button.dataset.lang===lang))}document.querySelectorAll("[data-lang]").forEach(button=>button.addEventListener("click",()=>setLanguage(button.dataset.lang)));setLanguage("en");
@@ -1155,6 +1201,40 @@ const translations=${JSON.stringify(activeTranslations)};function setLanguage(la
       localStorage.removeItem(storeKey);
       location.reload();
     });
+    const fullPreview = document.getElementById("fullPreview");
+    const previewShell = document.querySelector(".preview-shell");
+    const previewFrame = document.getElementById("preview");
+    function setMobilePreview(open) {
+      if (open && !window.matchMedia("(max-width: 980px)").matches) return;
+      previewShell.classList.toggle("mobile-full", open);
+      document.body.style.overflow = open ? "hidden" : "";
+      document.getElementById("toggleMobilePreview").setAttribute("aria-label", open ? uiText("Close preview") : uiText("View preview"));
+    }
+    document.getElementById("toggleMobilePreview").addEventListener("click", () => {
+      setMobilePreview(!previewShell.classList.contains("mobile-full"));
+    });
+    window.addEventListener("message", (event) => {
+      if (event.source === previewFrame.contentWindow && event.data?.type === "dreamvite-open-invitation") {
+        setMobilePreview(true);
+      }
+    });
+    window.addEventListener("resize", () => {
+      if (!window.matchMedia("(max-width: 980px)").matches) setMobilePreview(false);
+    });
+    const closeFullPreview = () => {
+      fullPreview.hidden = true;
+      document.body.style.overflow = "";
+      document.getElementById("fullPreviewFrame").srcdoc = "";
+    };
+    document.getElementById("openFullPreview").addEventListener("click", () => {
+      document.getElementById("fullPreviewFrame").srcdoc = invitationHtml(currentConfig());
+      fullPreview.hidden = false;
+      document.body.style.overflow = "hidden";
+    });
+    document.getElementById("closeFullPreview").addEventListener("click", closeFullPreview);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !fullPreview.hidden) closeFullPreview();
+    });
 
     async function defaultAsset(relativePath) {
       const response = await fetch(relativePath);
@@ -1196,19 +1276,6 @@ const translations=${JSON.stringify(activeTranslations)};function setLanguage(la
       zip.file("netlify.toml", "[build]\n  publish = \".\"\n\n[[headers]]\n  for = \"/*\"\n  [headers.values]\n    X-Frame-Options = \"SAMEORIGIN\"\n    X-Content-Type-Options = \"nosniff\"\n");
       return zip.generateAsync({ type: "blob", compression: "DEFLATE", compressionOptions: { level: 6 } });
     }
-    document.getElementById("downloadZip").addEventListener("click", async () => {
-      const button = document.getElementById("downloadZip");
-      button.disabled = true; setLocalizedText(button, "Building...");
-      try {
-        const blob = await buildZip();
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url; a.download = `${currentConfig().siteSlug || "wedding-invitation"}.zip`; a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      } catch (error) { alert(error.message); }
-      finally { button.disabled = false; setLocalizedText(button, "Download website ZIP"); }
-    });
-
     const status = document.getElementById("publishStatus");
     const publishedLink = document.getElementById("publishedLink");
     function publishStatus(message, type = "") { status.textContent = message; status.className = `status ${type}`; }
