@@ -108,6 +108,39 @@
     .translation-fields { display: grid; gap: 10px; margin-top: 12px; }
     .translation-box { padding: 12px; border: 1px solid #e2ddd7; border-radius: 7px; background: #faf9f7; }
     .translation-box h3 { margin: 0 0 9px; font-size: 12px; }
+    .optional-block { margin-top: 12px; padding-top: 13px; border-top: 1px solid var(--line); }
+    .optional-fields[hidden] { display: none; }
+    .optional-fields { display: grid; gap: 11px; margin-top: 13px; }
+    .legal-consent { display: flex; align-items: flex-start; gap: 9px; margin: 14px 0; color: #625d59; font-size: 11px; line-height: 1.5; }
+    .legal-consent input { width: 18px; min-height: 18px; margin-top: 1px; }
+    .legal-consent a, .site-legal a { color: var(--accent); }
+    .site-legal { padding: 13px 20px; border-top: 1px solid var(--line); background: #f7f5f2; text-align: center; font-size: 11px; }
+    .site-legal a { margin: 0 7px; }
+    .welcome-screen { position: fixed; z-index: 100; inset: 0; overflow-y: auto; background: #f7f4ee; transition: opacity .6s ease, visibility .6s ease; }
+    .welcome-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .welcome-hero { position: relative; min-height: min(720px,78svh); display: grid; place-items: center; padding: 48px 24px; overflow: hidden; }
+    .welcome-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(22,29,35,.25),rgba(22,29,35,.55)), url("assets/classy-coastal-estate-opening.png") center/cover; animation: welcomeDrift 14s ease-in-out infinite alternate; }
+    .welcome-copy { position: relative; width: min(680px,100%); padding: 34px 24px; color: #fff; text-align: center; text-shadow: 0 2px 22px rgba(0,0,0,.35); }
+    .welcome-mark { margin-bottom: 18px; font: 600 18px/1 "Cormorant Garamond",Georgia,serif; letter-spacing: .18em; text-transform: uppercase; }
+    .welcome-copy h1 { margin: 0; font: 500 clamp(52px,11vw,92px)/.95 "Cormorant Garamond",Georgia,serif; }
+    .welcome-copy p { max-width: 480px; margin: 22px auto 28px; font-size: 14px; line-height: 1.7; }
+    .welcome-copy .btn { min-width: 210px; border-color: rgba(255,255,255,.72); background: rgba(255,255,255,.92); color: #34434b; }
+    .welcome-languages { position: absolute; z-index: 3; top: 18px; right: 18px; margin: 0; padding: 4px; border: 1px solid rgba(255,255,255,.45); border-radius: 6px; background: rgba(255,255,255,.82); backdrop-filter: blur(10px); }
+    .welcome-benefits { padding: 54px 24px 64px; color: #373532; background: #f7f4ee; }
+    .welcome-benefits-inner { width: min(980px,100%); margin: auto; }
+    .welcome-benefits header { max-width: 650px; margin: 0 auto 32px; text-align: center; }
+    .welcome-benefits h2 { margin: 0 0 10px; font: 600 clamp(34px,7vw,54px)/1 "Cormorant Garamond",Georgia,serif; }
+    .welcome-benefits header p { color: #6f6963; line-height: 1.65; }
+    .benefit-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1px; border: 1px solid #dcd5cb; background: #dcd5cb; }
+    .benefit { min-height: 150px; padding: 23px; background: #fff; }
+    .benefit strong { display: block; margin-bottom: 9px; font: 600 23px/1.05 "Cormorant Garamond",Georgia,serif; }
+    .benefit p { margin: 0; color: #756e67; font-size: 12px; line-height: 1.6; }
+    .welcome-proof { max-width: 760px; margin: 35px auto 0; text-align: center; }
+    .welcome-proof p { margin: 0 0 18px; color: #5e5954; line-height: 1.7; }
+    .suggestion-select { margin-bottom: 8px; color: #645f5a; background: #f8f7f5; font-size: 12px; }
+    @keyframes welcomeDrift { from { transform: scale(1.01); } to { transform: scale(1.055) translateY(5px); } }
+    @media (max-width: 720px) { .benefit-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .benefit-grid { grid-template-columns: 1fr; } .welcome-hero { min-height: 75svh; } }
     .btn.purchase { width: 100%; min-height: 50px; font-size: 15px; }
     .centered { text-align: center; }
     .seller-tools { margin-top: 12px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 8px; background: rgba(255,255,255,.55); }
@@ -128,6 +161,42 @@
   </style>
 </head>
 <body>
+  <section class="welcome-screen" id="welcomeScreen" aria-labelledby="welcomeTitle">
+    <nav class="builder-language welcome-languages" aria-label="Builder language">
+      <button type="button" class="active" data-builder-lang="en">EN</button>
+      <button type="button" data-builder-lang="de">DE</button>
+      <button type="button" data-builder-lang="es">ES</button>
+      <button type="button" data-builder-lang="ru">RU</button>
+    </nav>
+    <div class="welcome-hero">
+      <div class="welcome-copy">
+        <div class="welcome-mark">DreamVite</div>
+        <h1 id="welcomeTitle">One link. Your whole celebration.</h1>
+        <p>Build a cinematic wedding invitation in minutes. No designer, no coding and no scattered messages to your guests.</p>
+        <button class="btn" type="button" data-start-creating>Start creating yours</button>
+      </div>
+    </div>
+    <div class="welcome-benefits">
+      <div class="welcome-benefits-inner">
+        <header>
+          <h2>Everything your invitation should be.</h2>
+          <p>The feeling of a bespoke wedding website, without the agency price, printing costs or weeks of back and forth.</p>
+        </header>
+        <div class="benefit-grid">
+          <article class="benefit"><strong>Share it instantly</strong><p>Send one link by message, email or your included QR code.</p></article>
+          <article class="benefit"><strong>Made for mobile</strong><p>No downloads. No tiny PDF text. Just tap and explore.</p></article>
+          <article class="benefit"><strong>Know who is coming</strong><p>Collect guest answers and seat numbers in one place.</p></article>
+          <article class="benefit"><strong>Beautifully yours</strong><p>Personalize the style, colors, words, photos and music.</p></article>
+          <article class="benefit"><strong>Every detail together</strong><p>Maps, hotels, schedule, gifts and FAQs when needed.</p></article>
+          <article class="benefit"><strong>Four languages</strong><p>Welcome international guests with one invitation link.</p></article>
+        </div>
+        <div class="welcome-proof">
+          <p><strong>One payment. No designer fees. No printing. No rebuilding every time a detail changes.</strong><br>DreamVite stays interactive and up to date, so guests can reply, navigate and find everything in one beautiful place.</p>
+          <button class="btn" type="button" data-start-creating>Create my DreamVite</button>
+        </div>
+      </div>
+    </div>
+  </section>
   <div class="app">
     <aside class="editor">
       <nav class="builder-language" aria-label="Builder language">
@@ -146,7 +215,8 @@
         <button class="step" data-step="location">2. Location</button>
         <button class="step" data-step="design">3. Design</button>
         <button class="step" data-step="rsvp">4. Guest list</button>
-        <button class="step" data-step="publish">5. Publish</button>
+        <button class="step" data-step="extras">5. Extras</button>
+        <button class="step" data-step="publish">6. Publish</button>
       </nav>
 
       <section class="panel active" data-panel="basics">
@@ -162,6 +232,12 @@
         </div>
         <div class="section">
           <h2>Invitation message</h2>
+          <select class="suggestion-select" data-suggestion-target="message">
+            <option value="">Choose a wording suggestion...</option>
+            <option value="When we pictured our wedding day, we knew we wanted it to feel intimate, meaningful, and surrounded by the people we love most.&#10;&#10;That includes you.&#10;&#10;Your presence would mean more to us than we can say, and we would be so happy to celebrate this moment with you.">Warm and intimate</option>
+            <option value="With full hearts, we invite you to join us as we begin our next chapter together. It would mean the world to celebrate this day surrounded by the people we love most.">Classic and heartfelt</option>
+            <option value="We are getting married, and our day would not feel complete without you. Please join us for an unforgettable celebration of love, laughter and everything still to come.">Modern and joyful</option>
+          </select>
           <label>Heading <input data-field="messageTitle" value="A note from us"></label>
           <label>Message
             <textarea data-field="message">When we pictured our wedding day, we knew we wanted it to feel intimate, meaningful, and surrounded by the people we love most.
@@ -207,6 +283,12 @@ Your presence would mean more to us than we can say, and we would be so happy to
         </div>
         <div class="section">
           <h2>Travel information</h2>
+          <select class="suggestion-select" data-suggestion-target="parkingNote">
+            <option value="">Choose an arrival-note suggestion...</option>
+            <option value="Parking and final arrival instructions will be shared with guests before the celebration.">Simple parking note</option>
+            <option value="Please arrive 30 minutes before the ceremony. Complimentary parking is available at the venue.">Arrival and free parking</option>
+            <option value="As parking is limited, we recommend arriving by taxi or sharing a ride with other guests.">Limited parking</option>
+          </select>
           <label>Arrival and parking note <textarea data-field="parkingNote">Parking and final arrival instructions will be shared with guests before the celebration.</textarea></label>
           <label>Ride note <textarea data-field="rideNote">Please consider Uber, Lyft or carpooling if you will be drinking.</textarea></label>
         </div>
@@ -230,14 +312,23 @@ Your presence would mean more to us than we can say, and we would be so happy to
           <h2>Images and music</h2>
           <div class="grid">
             <label>Optional couple photo <input id="heroFile" type="file" accept="image/*"></label>
+            <label id="customBackgroundField" hidden>Your own design background <input id="customBackgroundFile" type="file" accept="image/*"></label>
             <label>Venue image <input id="venueFile" type="file" accept="image/*"></label>
             <label class="full">Licensed MP3 <input id="musicFile" type="file" accept="audio/mpeg,audio/mp3"></label>
             <label>Music start in seconds <input data-field="musicStart" type="number" min="0" value="0"></label>
           </div>
+          <p class="hint" id="customBackgroundHint" hidden>Upload a portrait background, ideally at least 1600 × 2400 px. Leave a calm area near the center so names and date stay easy to read.</p>
           <p class="hint">Every style is complete without a photo. If you add one, it appears in a position designed specifically for that style. Only upload music you have permission to use commercially.</p>
         </div>
         <div class="section">
           <h2>Dress code</h2>
+          <select class="suggestion-select" data-suggestion-target="dressDescription">
+            <option value="">Choose a dress-code suggestion...</option>
+            <option value="Formal attire, black tie optional. Soft, refined colors are welcome.">Formal and refined</option>
+            <option value="Black tie. We invite you to dress elegantly in timeless evening attire.">Black tie</option>
+            <option value="Garden formal. Elegant silhouettes, light fabrics and romantic colors are warmly encouraged.">Garden formal</option>
+            <option value="Cocktail attire. Please choose polished, celebratory looks that feel comfortable for an evening of dancing.">Cocktail attire</option>
+          </select>
           <label>Description <textarea data-field="dressDescription">Formal attire, black tie optional. Soft, refined colors are welcome.</textarea></label>
           <div class="colors" id="colorRows"></div>
         </div>
@@ -253,6 +344,14 @@ Your presence would mean more to us than we can say, and we would be so happy to
             <input data-field="rsvpEnabled" type="checkbox" checked aria-label="Enable guest replies">
           </div>
           <div class="grid">
+            <label class="full">Question style
+              <select class="suggestion-select" data-suggestion-target="rsvpTitle">
+                <option value="">Choose a question...</option>
+                <option value="Will you be there?">Will you be there?</option>
+                <option value="Can we save you a place?">Can we save you a place?</option>
+                <option value="Will you celebrate with us?">Will you celebrate with us?</option>
+              </select>
+            </label>
             <label>Question shown to guests <input data-field="rsvpTitle" value="Will you be there?"></label>
             <label>Deadline <input data-field="rsvpDeadline" value="Please reply by June 1, 2027"></label>
             <label class="full">Confirmation message <input data-field="rsvpThanks" value="Thank you. Your answer has been received."></label>
@@ -264,6 +363,49 @@ Your presence would mean more to us than we can say, and we would be so happy to
           <div class="toggle-line"><span>Attendance</span><input type="checkbox" checked disabled></div>
           <div class="toggle-line"><span>Number of guests</span><input data-field="askGuestCount" type="checkbox" checked></div>
           <div class="toggle-line"><span>Dietary note</span><input data-field="askDietary" type="checkbox"></div>
+        </div>
+      </section>
+
+      <section class="panel" data-panel="extras">
+        <div class="section">
+          <div class="toggle-line">
+            <div><h2>Gift wishes</h2><p class="hint">Optional. Show only the methods the couple wants to share.</p></div>
+            <input data-field="giftsEnabled" data-controls="giftFields" type="checkbox" aria-label="Enable gift wishes">
+          </div>
+          <div class="optional-fields" id="giftFields" hidden>
+            <label>Gift message <textarea data-field="giftMessage">Your presence is the greatest gift. If you would still like to contribute to our next chapter, you may use one of the options below.</textarea></label>
+            <label>Account holder <input data-field="giftAccountHolder" placeholder="Olivia &amp; James"></label>
+            <label>IBAN <input data-field="giftIban" placeholder="DE00 0000 0000 0000 0000 00"></label>
+            <label>PayPal or payment link <input data-field="giftPaypalUrl" type="url" placeholder="https://paypal.me/..."></label>
+            <label>Gift registry or wish-list link <input data-field="giftRegistryUrl" type="url" placeholder="https://..."></label>
+            <p class="hint">These details become publicly visible to anyone with the invitation link. DreamVite does not process gift payments.</p>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="toggle-line">
+            <div><h2>Helpful questions</h2><p class="hint">Optional. Keep answers short so older guests can scan them easily.</p></div>
+            <input data-field="faqEnabled" data-controls="faqFields" type="checkbox" aria-label="Enable helpful questions">
+          </div>
+          <div class="optional-fields" id="faqFields" hidden>
+            <label>Question 1 <input data-field="faqQuestion1" value="Can I bring a plus-one?"></label>
+            <label>Answer 1 <textarea data-field="faqAnswer1">Please follow the number of seats shown on your personal invitation.</textarea></label>
+            <label>Question 2 <input data-field="faqQuestion2" value="Are children invited?"></label>
+            <label>Answer 2 <textarea data-field="faqAnswer2">Please check your invitation or contact us if you are unsure.</textarea></label>
+            <label>Question 3 <input data-field="faqQuestion3" value="Who can I contact on the day?"></label>
+            <label>Answer 3 <textarea data-field="faqAnswer3">Our wedding contact will be happy to help with urgent questions.</textarea></label>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="toggle-line">
+            <div><h2>Wedding-day contact</h2><p class="hint">Optional. Useful when the couple does not want to answer logistical calls.</p></div>
+            <input data-field="contactEnabled" data-controls="contactFields" type="checkbox" aria-label="Enable wedding-day contact">
+          </div>
+          <div class="optional-fields" id="contactFields" hidden>
+            <label>Contact name <input data-field="contactName" placeholder="Sophie, Maid of Honor"></label>
+            <label>Phone number <input data-field="contactPhone" type="tel" placeholder="+49 ..."></label>
+          </div>
         </div>
       </section>
 
@@ -283,6 +425,7 @@ Your presence would mean more to us than we can say, and we would be so happy to
           </div>
           <ul class="included">
             <li>A personal website link ready to share</li>
+            <li>A downloadable QR code for cards and signs</li>
             <li>Directions through Google Maps and Apple Maps</li>
             <li>A simple guest list showing who is coming</li>
             <li>Up to four languages for international guests</li>
@@ -290,6 +433,7 @@ Your presence would mean more to us than we can say, and we would be so happy to
             <li>The website stays online for 12 months</li>
           </ul>
           <p class="guest-list-explainer">Guests answer directly on the invitation. You can see their names, who is attending and how many seats they need, then download the guest list whenever you like.</p>
+          <label class="legal-consent"><input data-field="legalConsent" type="checkbox"> <span>I agree to the <a href="terms.html" target="_blank">Terms of Service</a> and acknowledge the <a href="privacy.html" target="_blank">Privacy Policy</a>.</span></label>
           <button class="btn purchase" type="button" id="payAndPublish">Pay €29 &amp; publish</button>
           <p class="hint centered">Secure checkout. Your invitation is published automatically after payment.</p>
           <div class="status" id="publishStatus"></div>
@@ -307,6 +451,12 @@ Your presence would mean more to us than we can say, and we would be so happy to
         <button class="btn" type="button" id="nextStep">Next</button>
         <button class="btn ghost" type="button" id="resetBuilder">Reset</button>
       </div>
+      <footer class="site-legal">
+        <a href="imprint.html" target="_blank">Imprint</a>
+        <a href="privacy.html" target="_blank">Privacy</a>
+        <a href="terms.html" target="_blank">Terms</a>
+        <a href="refund.html" target="_blank">Cancellation &amp; refunds</a>
+      </footer>
     </aside>
 
     <section class="preview-shell">
@@ -323,7 +473,7 @@ Your presence would mean more to us than we can say, and we would be so happy to
   <script src="builder-config.js"></script>
   <script src="vendor/jszip.min.js"></script>
   <script>
-    const stepOrder = ["basics", "location", "design", "rsvp", "publish"];
+    const stepOrder = ["basics", "location", "design", "rsvp", "extras", "publish"];
     const storeKey = "wedding-invitation-builder-v3";
     const builderLanguageKey = "wedding-invitation-builder-language";
     const builderTranslations = {
@@ -415,6 +565,11 @@ Your presence would mean more to us than we can say, and we would be so happy to
     };
     Object.assign(builderTranslations.de, {
       "Builder language":"Sprache des Builders", "Wedding invitation preview":"Vorschau der Hochzeitseinladung",
+      "One link. Your whole celebration.":"Ein Link. Eure ganze Feier.", "Build a cinematic wedding invitation in minutes. No designer, no coding and no scattered messages to your guests.":"Erstellt in wenigen Minuten eine besondere Hochzeitseinladung. Ohne Designer, Programmierung oder verstreute Nachrichten an eure Gäste.", "Start creating yours":"Jetzt Einladung gestalten",
+      "Everything your invitation should be.":"Alles, was eure Einladung sein sollte.", "The feeling of a bespoke wedding website, without the agency price, printing costs or weeks of back and forth.":"Das Gefühl einer individuellen Hochzeitswebsite, ohne Agenturpreis, Druckkosten oder wochenlange Abstimmung.",
+      "Share it instantly":"Sofort teilen", "Send one link by message, email or your included QR code.":"Ein Link per Nachricht, E-Mail oder als QR-Code.", "Made for mobile":"Für Smartphones gemacht", "No downloads. No tiny PDF text. Just tap and explore.":"Keine Downloads und keine winzige PDF-Schrift.", "Know who is coming":"Wissen, wer kommt", "Collect guest answers and seat numbers in one place.":"Antworten und Platzanzahl an einem Ort.", "Beautifully yours":"Ganz persönlich", "Personalize the style, colors, words, photos and music.":"Stil, Farben, Texte, Fotos und Musik anpassen.", "Every detail together":"Alle Details zusammen", "Maps, hotels, schedule, gifts and FAQs when needed.":"Karten, Hotels, Ablauf, Geschenke und FAQs.", "Four languages":"Vier Sprachen", "Welcome international guests with one invitation link.":"Internationale Gäste mit einem Link begrüßen.", "Create my DreamVite":"Meine DreamVite gestalten",
+      "5. Extras":"5. Extras", "6. Publish":"6. Veröffentlichen", "Gift wishes":"Geschenkwünsche", "Helpful questions":"Hilfreiche Fragen", "Wedding-day contact":"Kontakt am Hochzeitstag",
+      "Your Own Design":"Eigenes Design", "Upload your own artwork or background":"Eigenes Artwork oder Hintergrundbild hochladen", "Your own design background":"Eigener Design-Hintergrund", "Upload a portrait background, ideally at least 1600 × 2400 px. Leave a calm area near the center so names and date stay easy to read.":"Lade einen Hintergrund im Hochformat hoch, idealerweise mindestens 1600 × 2400 px. Lass in der Mitte eine ruhige Fläche, damit Namen und Datum gut lesbar bleiben.", "Light Text":"Helle Schrift", "Dark Text":"Dunkle Schrift", "Romantic Contrast":"Romantischer Kontrast",
       "Reset all text and settings?":"Alle Texte und Einstellungen zurücksetzen?", "Building...":"Wird erstellt...", "Download website ZIP":"Website-ZIP herunterladen",
       "ZIP library did not load.":"Die ZIP-Bibliothek konnte nicht geladen werden.", "Choose a website name first.":"Wähle zuerst einen Website-Namen.",
       "Preparing secure checkout...":"Sichere Zahlung wird vorbereitet...", "Checkout is not connected yet.":"Die Zahlungsfunktion ist noch nicht verbunden.",
@@ -422,6 +577,10 @@ Your presence would mean more to us than we can say, and we would be so happy to
     });
     Object.assign(builderTranslations.es, {
       "Builder language":"Idioma del creador", "Wedding invitation preview":"Vista previa de la invitación",
+      "One link. Your whole celebration.":"Un enlace. Toda vuestra celebración.", "Build a cinematic wedding invitation in minutes. No designer, no coding and no scattered messages to your guests.":"Cread una invitación de boda espectacular en minutos, sin diseñador, código ni mensajes dispersos.", "Start creating yours":"Crear vuestra invitación",
+      "Everything your invitation should be.":"Todo lo que una invitación debería ser.", "The feeling of a bespoke wedding website, without the agency price, printing costs or weeks of back and forth.":"La sensación de una web a medida, sin precio de agencia, impresión ni semanas de cambios.", "Share it instantly":"Compartidla al instante", "Made for mobile":"Creada para móviles", "Know who is coming":"Sabed quién viene", "Beautifully yours":"Totalmente vuestra", "Every detail together":"Todos los detalles juntos", "Four languages":"Cuatro idiomas", "Create my DreamVite":"Crear mi DreamVite",
+      "5. Extras":"5. Extras", "6. Publish":"6. Publicar", "Gift wishes":"Regalos", "Helpful questions":"Preguntas útiles", "Wedding-day contact":"Contacto de la boda",
+      "Your Own Design":"Diseño propio", "Upload your own artwork or background":"Sube tu propio diseño o fondo", "Your own design background":"Fondo de diseño propio", "Upload a portrait background, ideally at least 1600 × 2400 px. Leave a calm area near the center so names and date stay easy to read.":"Sube un fondo vertical de al menos 1600 × 2400 px. Deja una zona tranquila en el centro para que los nombres y la fecha sean legibles.", "Light Text":"Texto claro", "Dark Text":"Texto oscuro", "Romantic Contrast":"Contraste romántico",
       "Reset all text and settings?":"¿Restablecer todos los textos y ajustes?", "Building...":"Creando...", "Download website ZIP":"Descargar sitio web en ZIP",
       "ZIP library did not load.":"No se pudo cargar la biblioteca ZIP.", "Choose a website name first.":"Elige primero un nombre para la web.",
       "Preparing secure checkout...":"Preparando el pago seguro...", "Checkout is not connected yet.":"El sistema de pago aún no está conectado.",
@@ -429,12 +588,77 @@ Your presence would mean more to us than we can say, and we would be so happy to
     });
     Object.assign(builderTranslations.ru, {
       "Builder language":"Язык конструктора", "Wedding invitation preview":"Предпросмотр свадебного приглашения",
+      "One link. Your whole celebration.":"Одна ссылка. Весь ваш праздник.", "Build a cinematic wedding invitation in minutes. No designer, no coding and no scattered messages to your guests.":"Создайте эффектное свадебное приглашение за несколько минут, без дизайнера, кода и множества сообщений.", "Start creating yours":"Создать приглашение",
+      "Everything your invitation should be.":"Всё, чем должно быть приглашение.", "The feeling of a bespoke wedding website, without the agency price, printing costs or weeks of back and forth.":"Индивидуальная свадебная страница без расходов на агентство, печать и долгих согласований.", "Share it instantly":"Отправляйте сразу", "Made for mobile":"Для любого телефона", "Know who is coming":"Знайте, кто придёт", "Beautifully yours":"Полностью ваше", "Every detail together":"Все детали вместе", "Four languages":"Четыре языка", "Create my DreamVite":"Создать DreamVite",
+      "5. Extras":"5. Дополнения", "6. Publish":"6. Публикация", "Gift wishes":"Подарки", "Helpful questions":"Полезные вопросы", "Wedding-day contact":"Контакт в день свадьбы",
+      "Your Own Design":"Свой дизайн", "Upload your own artwork or background":"Загрузите собственный дизайн или фон", "Your own design background":"Собственный фон", "Upload a portrait background, ideally at least 1600 × 2400 px. Leave a calm area near the center so names and date stay easy to read.":"Загрузите вертикальный фон размером не менее 1600 × 2400 пикселей. Оставьте спокойную область в центре, чтобы имена и дата легко читались.", "Light Text":"Светлый текст", "Dark Text":"Тёмный текст", "Romantic Contrast":"Романтичный контраст",
       "Reset all text and settings?":"Сбросить все тексты и настройки?", "Building...":"Создание...", "Download website ZIP":"Скачать сайт в ZIP",
       "ZIP library did not load.":"Не удалось загрузить ZIP-библиотеку.", "Choose a website name first.":"Сначала выберите имя сайта.",
       "Preparing secure checkout...":"Подготовка безопасной оплаты...", "Checkout is not connected yet.":"Система оплаты ещё не подключена.",
       "Checkout did not return a payment link.":"Ссылка на оплату не была создана.", "Checkout could not be opened.":"Не удалось открыть оплату."
     });
+    Object.assign(builderTranslations.de, {
+      "Optional. Show only the methods the couple wants to share.":"Optional. Zeigt nur die Möglichkeiten, die das Paar teilen möchte.", "Gift message":"Geschenktext", "Account holder":"Kontoinhaber", "PayPal or payment link":"PayPal- oder Zahlungslink", "Gift registry or wish-list link":"Geschenkeliste oder Wunschliste", "These details become publicly visible to anyone with the invitation link. DreamVite does not process gift payments.":"Diese Angaben sind für alle Personen mit dem Einladungslink sichtbar. DreamVite verarbeitet keine Geschenkzahlungen.",
+      "Optional. Keep answers short so older guests can scan them easily.":"Optional. Haltet die Antworten kurz, damit auch ältere Gäste sie schnell erfassen können.", "Question 1":"Frage 1", "Answer 1":"Antwort 1", "Question 2":"Frage 2", "Answer 2":"Antwort 2", "Question 3":"Frage 3", "Answer 3":"Antwort 3",
+      "Optional. Useful when the couple does not want to answer logistical calls.":"Optional. Praktisch, wenn das Paar am Hochzeitstag keine organisatorischen Anrufe beantworten möchte.", "Contact name":"Name der Kontaktperson", "Phone number":"Telefonnummer",
+      "Choose a wording suggestion...":"Formulierung auswählen...", "Warm and intimate":"Warm und persönlich", "Classic and heartfelt":"Klassisch und herzlich", "Modern and joyful":"Modern und fröhlich",
+      "Choose an arrival-note suggestion...":"Hinweis zur Anreise auswählen...", "Simple parking note":"Einfacher Parkhinweis", "Arrival and free parking":"Ankunft und kostenloses Parken", "Limited parking":"Begrenzte Parkplätze",
+      "Choose a dress-code suggestion...":"Dresscode-Formulierung auswählen...", "Formal and refined":"Formal und elegant", "Garden formal":"Garden Formal", "Cocktail attire":"Cocktail-Kleidung",
+      "Question style":"Stil der Frage", "Choose a question...":"Frage auswählen...", "Will you be there?":"Seid ihr dabei?", "Can we save you a place?":"Dürfen wir euch einen Platz reservieren?", "Will you celebrate with us?":"Feiert ihr mit uns?",
+      "A downloadable QR code for cards and signs":"Ein QR-Code zum Herunterladen für Karten und Schilder", "I agree to the":"Ich akzeptiere die", "Terms of Service":"Nutzungsbedingungen", "and acknowledge the":"und habe die", "Privacy Policy":"Datenschutzerklärung", "Imprint":"Impressum", "Privacy":"Datenschutz", "Terms":"AGB", "Cancellation & refunds":"Widerruf & Erstattung",
+      "One payment. No designer fees. No printing. No rebuilding every time a detail changes.":"Einmal zahlen. Keine Designagentur. Keine Druckkosten. Kein Neubeginn bei jeder Änderung.", "DreamVite stays interactive and up to date, so guests can reply, navigate and find everything in one beautiful place.":"DreamVite bleibt interaktiv und aktuell: Gäste können antworten, navigieren und alle Informationen an einem schönen Ort finden."
+    });
+    Object.assign(builderTranslations.es, {
+      "Optional. Show only the methods the couple wants to share.":"Opcional. Mostrad solo las opciones que la pareja quiera compartir.", "Gift message":"Mensaje sobre los regalos", "Account holder":"Titular de la cuenta", "PayPal or payment link":"PayPal o enlace de pago", "Gift registry or wish-list link":"Lista de regalos o deseos", "These details become publicly visible to anyone with the invitation link. DreamVite does not process gift payments.":"Estos datos serán visibles para quien tenga el enlace. DreamVite no procesa los pagos de regalos.",
+      "Optional. Keep answers short so older guests can scan them easily.":"Opcional. Mantened las respuestas breves para que todos puedan entenderlas fácilmente.", "Question 1":"Pregunta 1", "Answer 1":"Respuesta 1", "Question 2":"Pregunta 2", "Answer 2":"Respuesta 2", "Question 3":"Pregunta 3", "Answer 3":"Respuesta 3",
+      "Optional. Useful when the couple does not want to answer logistical calls.":"Opcional. Útil para que la pareja no tenga que responder llamadas logísticas.", "Contact name":"Nombre de contacto", "Phone number":"Número de teléfono",
+      "Choose a wording suggestion...":"Elegir una sugerencia...", "Warm and intimate":"Cálido e íntimo", "Classic and heartfelt":"Clásico y emotivo", "Modern and joyful":"Moderno y alegre",
+      "Choose an arrival-note suggestion...":"Elegir una nota de llegada...", "Simple parking note":"Nota sencilla de aparcamiento", "Arrival and free parking":"Llegada y aparcamiento gratuito", "Limited parking":"Aparcamiento limitado",
+      "Choose a dress-code suggestion...":"Elegir un código de vestimenta...", "Formal and refined":"Formal y elegante", "Garden formal":"Formal de jardín", "Cocktail attire":"Vestimenta de cóctel",
+      "Question style":"Estilo de la pregunta", "Choose a question...":"Elegir una pregunta...", "Will you be there?":"¿Estaréis allí?", "Can we save you a place?":"¿Os reservamos un lugar?", "Will you celebrate with us?":"¿Celebraréis con nosotros?",
+      "A downloadable QR code for cards and signs":"Un código QR descargable para tarjetas y carteles", "I agree to the":"Acepto los", "Terms of Service":"Términos de servicio", "and acknowledge the":"y reconozco la", "Privacy Policy":"Política de privacidad", "Imprint":"Aviso legal", "Privacy":"Privacidad", "Terms":"Términos", "Cancellation & refunds":"Cancelación y reembolsos",
+      "One payment. No designer fees. No printing. No rebuilding every time a detail changes.":"Un solo pago. Sin costes de diseñador, impresión ni rehacerlo todo con cada cambio.", "DreamVite stays interactive and up to date, so guests can reply, navigate and find everything in one beautiful place.":"DreamVite se mantiene interactivo y actualizado para que los invitados respondan y encuentren todo en un solo lugar."
+    });
+    Object.assign(builderTranslations.ru, {
+      "Optional. Show only the methods the couple wants to share.":"Необязательно. Покажите только те варианты, которыми пара хочет поделиться.", "Gift message":"Текст о подарках", "Account holder":"Владелец счёта", "PayPal or payment link":"PayPal или платёжная ссылка", "Gift registry or wish-list link":"Список подарков или желаний", "These details become publicly visible to anyone with the invitation link. DreamVite does not process gift payments.":"Эти данные будут видны всем, у кого есть ссылка. DreamVite не обрабатывает подарочные платежи.",
+      "Optional. Keep answers short so older guests can scan them easily.":"Необязательно. Делайте ответы короткими и понятными для всех гостей.", "Question 1":"Вопрос 1", "Answer 1":"Ответ 1", "Question 2":"Вопрос 2", "Answer 2":"Ответ 2", "Question 3":"Вопрос 3", "Answer 3":"Ответ 3",
+      "Optional. Useful when the couple does not want to answer logistical calls.":"Необязательно. Полезно, если пара не хочет отвечать на организационные звонки.", "Contact name":"Имя контактного лица", "Phone number":"Номер телефона",
+      "Choose a wording suggestion...":"Выберите вариант текста...", "Warm and intimate":"Тепло и лично", "Classic and heartfelt":"Классически и сердечно", "Modern and joyful":"Современно и радостно",
+      "Choose an arrival-note suggestion...":"Выберите текст о прибытии...", "Simple parking note":"Простой текст о парковке", "Arrival and free parking":"Прибытие и бесплатная парковка", "Limited parking":"Ограниченная парковка",
+      "Choose a dress-code suggestion...":"Выберите формулировку дресс-кода...", "Formal and refined":"Формально и элегантно", "Garden formal":"Садовый формальный стиль", "Cocktail attire":"Коктейльный стиль",
+      "Question style":"Стиль вопроса", "Choose a question...":"Выберите вопрос...", "Will you be there?":"Вы будете с нами?", "Can we save you a place?":"Зарезервировать для вас место?", "Will you celebrate with us?":"Вы будете праздновать с нами?",
+      "A downloadable QR code for cards and signs":"QR-код для скачивания, открыток и табличек", "I agree to the":"Я принимаю", "Terms of Service":"Условия использования", "and acknowledge the":"и ознакомлен(а) с", "Privacy Policy":"Политикой конфиденциальности", "Imprint":"Выходные данные", "Privacy":"Конфиденциальность", "Terms":"Условия", "Cancellation & refunds":"Отмена и возвраты",
+      "One payment. No designer fees. No printing. No rebuilding every time a detail changes.":"Один платёж. Без расходов на дизайнера, печать и переделку при каждом изменении.", "DreamVite stays interactive and up to date, so guests can reply, navigate and find everything in one beautiful place.":"DreamVite остаётся интерактивным и актуальным, чтобы гости могли ответить и найти всё в одном месте."
+    });
+    const suggestionValues = {
+      de: {
+        "When we pictured our wedding day, we knew we wanted it to feel intimate, meaningful, and surrounded by the people we love most.\n\nThat includes you.\n\nYour presence would mean more to us than we can say, and we would be so happy to celebrate this moment with you.":"Als wir uns unseren Hochzeitstag vorgestellt haben, wussten wir, dass er persönlich, bedeutungsvoll und von den Menschen umgeben sein soll, die wir am meisten lieben.\n\nDazu gehört ihr.\n\nEure Anwesenheit würde uns unglaublich viel bedeuten, und wir würden diesen besonderen Moment sehr gerne mit euch feiern.",
+        "With full hearts, we invite you to join us as we begin our next chapter together. It would mean the world to celebrate this day surrounded by the people we love most.":"Von Herzen laden wir euch ein, dabei zu sein, wenn wir unser nächstes gemeinsames Kapitel beginnen. Es würde uns die Welt bedeuten, diesen Tag mit den Menschen zu feiern, die wir am meisten lieben.",
+        "We are getting married, and our day would not feel complete without you. Please join us for an unforgettable celebration of love, laughter and everything still to come.":"Wir heiraten, und unser Tag wäre ohne euch nicht vollständig. Feiert mit uns die Liebe, das Lachen und all das Schöne, das noch vor uns liegt.",
+        "Parking and final arrival instructions will be shared with guests before the celebration.":"Parkmöglichkeiten und die letzten Hinweise zur Anreise teilen wir vor der Feier mit unseren Gästen.", "Please arrive 30 minutes before the ceremony. Complimentary parking is available at the venue.":"Bitte kommt 30 Minuten vor der Zeremonie. Kostenlose Parkplätze stehen an der Location zur Verfügung.", "As parking is limited, we recommend arriving by taxi or sharing a ride with other guests.":"Da die Parkplätze begrenzt sind, empfehlen wir die Anreise mit dem Taxi oder eine Fahrgemeinschaft.",
+        "Formal attire, black tie optional. Soft, refined colors are welcome.":"Festliche Kleidung, Black Tie optional. Sanfte, elegante Farben sind herzlich willkommen.", "Black tie. We invite you to dress elegantly in timeless evening attire.":"Black Tie. Wir freuen uns auf zeitlose, elegante Abendgarderobe.", "Garden formal. Elegant silhouettes, light fabrics and romantic colors are warmly encouraged.":"Garden Formal. Elegante Silhouetten, leichte Stoffe und romantische Farben sind herzlich willkommen.", "Cocktail attire. Please choose polished, celebratory looks that feel comfortable for an evening of dancing.":"Cocktail-Kleidung. Wählt festliche, stilvolle Looks, in denen ihr euch auch beim Tanzen wohlfühlt.",
+        "Will you be there?":"Seid ihr dabei?", "Can we save you a place?":"Dürfen wir euch einen Platz reservieren?", "Will you celebrate with us?":"Feiert ihr mit uns?"
+      },
+      es: {
+        "When we pictured our wedding day, we knew we wanted it to feel intimate, meaningful, and surrounded by the people we love most.\n\nThat includes you.\n\nYour presence would mean more to us than we can say, and we would be so happy to celebrate this moment with you.":"Cuando imaginamos el día de nuestra boda, supimos que queríamos que fuera íntimo, especial y rodeado de las personas que más queremos.\n\nEso os incluye a vosotros.\n\nVuestra presencia significaría muchísimo para nosotros y nos haría muy felices celebrar este momento juntos.",
+        "With full hearts, we invite you to join us as we begin our next chapter together. It would mean the world to celebrate this day surrounded by the people we love most.":"Con todo nuestro cariño, os invitamos a acompañarnos al comenzar este nuevo capítulo. Significaría mucho celebrar este día con las personas que más queremos.",
+        "We are getting married, and our day would not feel complete without you. Please join us for an unforgettable celebration of love, laughter and everything still to come.":"Nos casamos y nuestro día no estaría completo sin vosotros. Acompañadnos en una celebración inolvidable de amor, alegría y todo lo que está por venir.",
+        "Parking and final arrival instructions will be shared with guests before the celebration.":"Compartiremos las instrucciones finales de llegada y aparcamiento antes de la celebración.", "Please arrive 30 minutes before the ceremony. Complimentary parking is available at the venue.":"Por favor, llegad 30 minutos antes de la ceremonia. Hay aparcamiento gratuito en el lugar.", "As parking is limited, we recommend arriving by taxi or sharing a ride with other guests.":"Como el aparcamiento es limitado, recomendamos llegar en taxi o compartir coche.",
+        "Formal attire, black tie optional. Soft, refined colors are welcome.":"Vestimenta formal, black tie opcional. Los colores suaves y elegantes son bienvenidos.", "Black tie. We invite you to dress elegantly in timeless evening attire.":"Black tie. Os invitamos a elegir una elegante vestimenta de noche.", "Garden formal. Elegant silhouettes, light fabrics and romantic colors are warmly encouraged.":"Formal de jardín. Son bienvenidas las siluetas elegantes, telas ligeras y colores románticos.", "Cocktail attire. Please choose polished, celebratory looks that feel comfortable for an evening of dancing.":"Vestimenta de cóctel. Elegid looks festivos y cómodos para una noche de baile.",
+        "Will you be there?":"¿Estaréis allí?", "Can we save you a place?":"¿Os reservamos un lugar?", "Will you celebrate with us?":"¿Celebraréis con nosotros?"
+      },
+      ru: {
+        "When we pictured our wedding day, we knew we wanted it to feel intimate, meaningful, and surrounded by the people we love most.\n\nThat includes you.\n\nYour presence would mean more to us than we can say, and we would be so happy to celebrate this moment with you.":"Представляя день нашей свадьбы, мы знали, что хотим провести его душевно, особенно и в окружении самых близких людей.\n\nИ вы среди них.\n\nДля нас будет очень важно и радостно разделить этот момент с вами.",
+        "With full hearts, we invite you to join us as we begin our next chapter together. It would mean the world to celebrate this day surrounded by the people we love most.":"От всего сердца приглашаем вас разделить с нами начало новой главы. Для нас бесценно провести этот день рядом с самыми любимыми людьми.",
+        "We are getting married, and our day would not feel complete without you. Please join us for an unforgettable celebration of love, laughter and everything still to come.":"Мы женимся, и наш день не будет полным без вас. Присоединяйтесь к празднику любви, радости и всего прекрасного, что ждёт нас впереди.",
+        "Parking and final arrival instructions will be shared with guests before the celebration.":"Информацию о парковке и окончательные инструкции по прибытию мы отправим гостям перед праздником.", "Please arrive 30 minutes before the ceremony. Complimentary parking is available at the venue.":"Пожалуйста, приезжайте за 30 минут до церемонии. На территории есть бесплатная парковка.", "As parking is limited, we recommend arriving by taxi or sharing a ride with other guests.":"Количество парковочных мест ограничено, поэтому рекомендуем такси или совместную поездку.",
+        "Formal attire, black tie optional. Soft, refined colors are welcome.":"Формальный стиль, black tie по желанию. Приветствуются мягкие и элегантные оттенки.", "Black tie. We invite you to dress elegantly in timeless evening attire.":"Black tie. Будем рады элегантным классическим вечерним образам.", "Garden formal. Elegant silhouettes, light fabrics and romantic colors are warmly encouraged.":"Garden formal. Приветствуются элегантные силуэты, лёгкие ткани и романтичные оттенки.", "Cocktail attire. Please choose polished, celebratory looks that feel comfortable for an evening of dancing.":"Коктейльный стиль. Выбирайте праздничные и удобные образы для вечера с танцами.",
+        "Will you be there?":"Вы будете с нами?", "Can we save you a place?":"Зарезервировать для вас место?", "Will you celebrate with us?":"Вы будете праздновать с нами?"
+      }
+    };
     const originalBuilderText = new WeakMap();
+    const originalBuilderAttributes = new WeakMap();
+    const originalSuggestionValues = new WeakMap();
     let builderLanguage = localStorage.getItem(builderLanguageKey) || "en";
     const uiText = (english) => builderTranslations[builderLanguage]?.[english] || english;
 
@@ -443,12 +667,30 @@ Your presence would mean more to us than we can say, and we would be so happy to
       const nodes = [];
       while (walker.nextNode()) nodes.push(walker.currentNode);
       nodes.forEach((node) => {
-        if (["SCRIPT", "STYLE", "TEXTAREA", "OPTION"].includes(node.parentElement?.tagName)) return;
+        if (["SCRIPT", "STYLE", "TEXTAREA"].includes(node.parentElement?.tagName)) return;
         if (!originalBuilderText.has(node)) originalBuilderText.set(node, node.nodeValue);
         const original = originalBuilderText.get(node);
         const match = original.match(/^(\s*)(.*?)(\s*)$/s);
         const translated = builderTranslations[builderLanguage]?.[match[2]] || match[2];
         node.nodeValue = `${match[1]}${translated}${match[3]}`;
+      });
+      root.querySelectorAll?.("[placeholder],[title],[aria-label]").forEach((element) => {
+        if (!originalBuilderAttributes.has(element)) {
+          originalBuilderAttributes.set(element, {
+            placeholder: element.getAttribute("placeholder"),
+            title: element.getAttribute("title"),
+            ariaLabel: element.getAttribute("aria-label")
+          });
+        }
+        const originals = originalBuilderAttributes.get(element);
+        if (originals.placeholder !== null) element.setAttribute("placeholder", uiText(originals.placeholder));
+        if (originals.title !== null) element.setAttribute("title", uiText(originals.title));
+        if (originals.ariaLabel !== null) element.setAttribute("aria-label", uiText(originals.ariaLabel));
+      });
+      root.querySelectorAll?.("[data-suggestion-target] option").forEach((option) => {
+        if (!originalSuggestionValues.has(option)) originalSuggestionValues.set(option, option.value);
+        const originalValue = originalSuggestionValues.get(option);
+        option.value = suggestionValues[builderLanguage]?.[originalValue] || originalValue;
       });
       document.documentElement.lang = builderLanguage;
       document.querySelectorAll("[data-builder-lang]").forEach((button) => {
@@ -473,8 +715,8 @@ Your presence would mean more to us than we can say, and we would be so happy to
       button.addEventListener("click", () => setBuilderLanguage(button.dataset.builderLang));
     });
     let currentStep = 0;
-    let files = { hero: null, venue: null, music: null };
-    let previewUrls = { hero: "", venue: "", music: "" };
+    let files = { hero: null, customBackground: null, venue: null, music: null };
+    let previewUrls = { hero: "", customBackground: "", venue: "", music: "" };
     let timeline = [
       { time: "2:30 PM", label: "Guest arrival" },
       { time: "3:00 PM", label: "Garden ceremony" },
@@ -563,6 +805,14 @@ Your presence would mean more to us than we can say, and we would be so happy to
           sunset: { name:"Blush Sunset", colors:["#fff0e9","#d89686","#b7a48b","#584642"] },
           mocha: { name:"Mocha Coast", colors:["#f5eee5","#94725f","#b9c1bc","#493a34"] }
         }
+      },
+      custom: {
+        name: "Your Own Design", note: "Upload your own artwork or background", image: "assets/classy-coastal-estate-opening.png",
+        palettes: {
+          light: { name:"Light Text", colors:["#f7f3eb","#c7b692","#d9d1c6","#fffaf2"] },
+          dark: { name:"Dark Text", colors:["#faf8f3","#8b7869","#d8d0c5","#322d2a"] },
+          romantic: { name:"Romantic Contrast", colors:["#f8eee9","#a06f75","#d9c4ba","#4a3035"] }
+        }
       }
     };
     const fields = {};
@@ -575,7 +825,13 @@ Your presence would mean more to us than we can say, and we would be so happy to
           <img src="${theme.image}" alt=""><span>${theme.name}<small>${theme.note}</small></span>
         </button>`).join("");
       renderPaletteChoices();
+      updateCustomBackgroundFields();
       translateBuilder(document.getElementById("designChoices"));
+    }
+    function updateCustomBackgroundFields() {
+      const custom = fieldValue("theme") === "custom";
+      document.getElementById("customBackgroundField").hidden = !custom;
+      document.getElementById("customBackgroundHint").hidden = !custom;
     }
     function renderPaletteChoices() {
       const themeId = fieldValue("theme") || "letterpress";
@@ -657,6 +913,21 @@ Your presence would mean more to us than we can say, and we would be so happy to
         rsvpThanks: fieldValue("rsvpThanks"),
         askGuestCount: fieldValue("askGuestCount"),
         askDietary: fieldValue("askDietary"),
+        giftsEnabled: fieldValue("giftsEnabled"),
+        giftMessage: fieldValue("giftMessage"),
+        giftAccountHolder: fieldValue("giftAccountHolder"),
+        giftIban: fieldValue("giftIban"),
+        giftPaypalUrl: validUrl(fieldValue("giftPaypalUrl")),
+        giftRegistryUrl: validUrl(fieldValue("giftRegistryUrl")),
+        faqEnabled: fieldValue("faqEnabled"),
+        faqItems: [1, 2, 3].map((index) => ({
+          question: fieldValue(`faqQuestion${index}`),
+          answer: fieldValue(`faqAnswer${index}`)
+        })).filter((item) => item.question && item.answer),
+        contactEnabled: fieldValue("contactEnabled"),
+        contactName: fieldValue("contactName"),
+        contactPhone: fieldValue("contactPhone"),
+        legalConsent: fieldValue("legalConsent"),
         siteSlug: slugify(fieldValue("siteSlug") || `${fieldValue("firstName")}-${fieldValue("secondName")}`),
         theme: fieldValue("theme") || "letterpress",
         sitePalette: fieldValue("sitePalette") || "chicory",
@@ -668,7 +939,8 @@ Your presence would mean more to us than we can say, and we would be so happy to
 
     function invitationHtml(config, assetPaths = {}) {
       const theme = themes[config.theme] || themes.letterpress;
-      const presetHero = assetPaths.hero || theme.image;
+      const customBackground = assetPaths.customBackground || previewUrls.customBackground || "";
+      const presetHero = config.theme === "custom" && customBackground ? customBackground : (assetPaths.hero || theme.image);
       const couplePhoto = assetPaths.couplePhoto || previewUrls.hero || "";
       const usesBeachPhotoBackground = config.theme === "beach" && Boolean(couplePhoto);
       const hero = usesBeachPhotoBackground ? couplePhoto : presetHero;
@@ -683,6 +955,10 @@ Your presence would mean more to us than we can say, and we would be so happy to
         es: { save:"Reserva la fecha", open:"Abrir invitación", note:config.messageTitleEs || "Un mensaje de nosotros", message:config.messageEs || config.message, details:"Detalles del día", date:"Fecha", arrival:"Llegada", location:"Dirección", region:"Región", schedule:"Programa", celebration:"La celebración", dress:"Código de vestimenta", wear:"Qué llevar", travel:"Viaje", stay:"Llegada y alojamiento", hotel:"Abrir hotel", rsvp:"Lista de invitados", name:"Nombre", attend:"¿Estarás allí?", yes:"Sí, estaremos allí", no:"No podremos asistir", guests:"Número de plazas", dietary:"Nota alimentaria", send:"Enviar respuesta" },
         ru: { save:"Сохраните дату", open:"Открыть приглашение", note:config.messageTitleRu || "Несколько слов от нас", message:config.messageRu || config.message, details:"Детали дня", date:"Дата", arrival:"Прибытие", location:"Адрес", region:"Регион", schedule:"Программа", celebration:"Праздник", dress:"Дресс-код", wear:"Что надеть", travel:"Поездка", stay:"Прибытие и проживание", hotel:"Открыть отель", rsvp:"Список гостей", name:"Имя", attend:"Вы будете с нами?", yes:"Да, мы придем", no:"Не сможем прийти", guests:"Количество мест", dietary:"Пожелания по питанию", send:"Отправить ответ" }
       };
+      Object.assign(uiTranslations.en, { gifts:"Gifts", giftTitle:"A note about gifts", account:"Account holder", copyIban:"Copy IBAN", paypal:"Open PayPal", registry:"View wish list", faq:"Helpful questions", contact:"Wedding-day contact", call:"Call contact" });
+      Object.assign(uiTranslations.de, { gifts:"Geschenke", giftTitle:"Ein Hinweis zu Geschenken", account:"Kontoinhaber", copyIban:"IBAN kopieren", paypal:"PayPal öffnen", registry:"Wunschliste öffnen", faq:"Häufige Fragen", contact:"Kontakt am Hochzeitstag", call:"Kontakt anrufen" });
+      Object.assign(uiTranslations.es, { gifts:"Regalos", giftTitle:"Una nota sobre los regalos", account:"Titular de la cuenta", copyIban:"Copiar IBAN", paypal:"Abrir PayPal", registry:"Ver lista de deseos", faq:"Preguntas útiles", contact:"Contacto del día de la boda", call:"Llamar" });
+      Object.assign(uiTranslations.ru, { gifts:"Подарки", giftTitle:"О подарках", account:"Владелец счёта", copyIban:"Скопировать IBAN", paypal:"Открыть PayPal", registry:"Открыть список желаний", faq:"Полезные вопросы", contact:"Контакт в день свадьбы", call:"Позвонить" });
       const activeTranslations = Object.fromEntries((config.languages || ["en"]).map(lang => [lang, uiTranslations[lang]]));
       const languageButtons = (config.languages || ["en"]).length > 1
         ? `<nav class="languages">${(config.languages || ["en"]).map(lang => `<button type="button" data-lang="${lang}">${lang.toUpperCase()}</button>`).join("")}</nav>`
@@ -694,6 +970,15 @@ Your presence would mean more to us than we can say, and we would be so happy to
       const colorsHtml = config.colors.map(x => `<div><i style="background:${attr(x.hex)}"></i><span>${esc(x.label)}</span></div>`).join("");
       const guestCount = config.askGuestCount ? `<label><span data-t="guests">Number of guests</span><select name="guest-count"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>` : "";
       const dietary = config.askDietary ? `<label><span data-t="dietary">Dietary note</span><textarea name="dietary-note"></textarea></label>` : "";
+      const giftLinks = [
+        config.giftPaypalUrl !== "#" ? `<a href="${attr(config.giftPaypalUrl)}" target="_blank" rel="noopener" data-t="paypal">Open PayPal</a>` : "",
+        config.giftRegistryUrl !== "#" ? `<a href="${attr(config.giftRegistryUrl)}" target="_blank" rel="noopener" data-t="registry">View wish list</a>` : ""
+      ].filter(Boolean).join("");
+      const giftBank = config.giftIban ? `<div class="gift-bank">${config.giftAccountHolder ? `<small data-t="account">Account holder</small><strong>${esc(config.giftAccountHolder)}</strong>` : ""}<code>${esc(config.giftIban)}</code><button type="button" class="copy-iban" data-iban="${attr(config.giftIban)}" data-t="copyIban">Copy IBAN</button></div>` : "";
+      const gifts = config.giftsEnabled && (config.giftMessage || giftBank || giftLinks) ? `<section class="section gifts"><p class="eyebrow" data-t="gifts">Gifts</p><h2 data-t="giftTitle">A note about gifts</h2><p>${esc(config.giftMessage)}</p>${giftBank}${giftLinks ? `<div class="gift-links">${giftLinks}</div>` : ""}</section>` : "";
+      const faq = config.faqEnabled && config.faqItems?.length ? `<section class="section faq"><p class="eyebrow" data-t="faq">Helpful questions</p>${config.faqItems.map(item => `<details><summary>${esc(item.question)}</summary><p>${esc(item.answer)}</p></details>`).join("")}</section>` : "";
+      const contactHref = config.contactPhone ? `tel:${config.contactPhone.replace(/[^\d+]/g, "")}` : "";
+      const contact = config.contactEnabled && config.contactName ? `<section class="section contact"><p class="eyebrow" data-t="contact">Wedding-day contact</p><h2>${esc(config.contactName)}</h2>${contactHref ? `<a href="${attr(contactHref)}" data-t="call">Call contact</a>` : ""}</section>` : "";
       const rsvp = config.rsvpEnabled ? `
         <section class="section rsvp" id="rsvp">
           <p class="eyebrow" data-t="rsvp">Guest list</p><h2>${esc(config.rsvpTitle)}</h2><p>${esc(config.rsvpDeadline)}</p>
@@ -714,21 +999,23 @@ Your presence would mean more to us than we can say, and we would be so happy to
 <title>${esc(config.firstName)} &amp; ${esc(config.secondName)} - Wedding Invitation</title>
 <style>
 @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap");
-*{box-sizing:border-box}:root{--paper:${paper};--accent:${accent};--soft:${soft};--ink:${ink}}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif}.hero{position:relative;min-height:100svh;display:grid;place-items:center;padding:70px 22px 42px;overflow:hidden}.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:drift 18s ease-in-out infinite alternate}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.08) 55%,rgba(40,35,32,.26))}.hero-copy{position:relative;z-index:1;width:min(94vw,620px);text-align:center;color:var(--ink);text-shadow:0 1px 2px rgba(255,255,255,.9)}.hero .kicker{font-size:15px;font-weight:600;letter-spacing:.15em;text-transform:uppercase}.hero h1{margin:14px 0 12px;font:500 clamp(50px,14vw,88px)/1.05 "Cormorant Garamond",Georgia,serif;white-space:nowrap}.hero h1 i{font-size:.68em;font-weight:400;padding:0 .08em}.hero .date{font:600 18px/1.2 "Cormorant Garamond",Georgia,serif;letter-spacing:.12em;text-transform:uppercase}.hero .place{margin-top:8px;font:italic 20px/1.2 "Cormorant Garamond",Georgia,serif}.open{display:inline-block;margin-top:30px;padding:11px 18px;border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);border-radius:999px;background:color-mix(in srgb,var(--paper) 78%,transparent);color:inherit;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}.music{position:fixed;right:15px;bottom:15px;z-index:20;width:44px;height:44px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);border-radius:50%;background:color-mix(in srgb,var(--paper) 88%,transparent);color:var(--ink);font-size:18px}.section{width:min(720px,calc(100% - 28px));margin:14px auto;padding:36px 22px;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:10px;background:color-mix(in srgb,var(--paper) 38%,white)}.section h2{margin:0 0 10px;font:600 clamp(34px,9vw,52px)/1 "Cormorant Garamond",Georgia,serif}.section p{color:color-mix(in srgb,var(--ink) 68%,transparent);line-height:1.65}.eyebrow{margin:0 0 8px!important;color:var(--accent)!important;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}.message{white-space:pre-line;text-align:center}.venue-photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:7px}.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.fact{padding:12px;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);border-radius:7px}.fact strong,.fact span{display:block}.fact span{margin-top:4px;color:color-mix(in srgb,var(--ink) 68%,transparent);font-size:13px}.map-buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}.map-buttons a,.rsvp button{min-height:46px;display:grid;place-items:center;border:1px solid var(--accent);border-radius:6px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700}.map-buttons a+ a{color:var(--accent);background:transparent}.timeline{list-style:none;padding:0;margin:18px 0 0}.timeline li{display:grid;grid-template-columns:90px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}.timeline time{font-weight:700;color:var(--accent)}.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:18px}.palette div{text-align:center}.palette i{display:block;aspect-ratio:1;border-radius:50%;border:1px solid rgba(0,0,0,.08)}.palette span{display:block;margin-top:6px;color:color-mix(in srgb,var(--ink) 68%,transparent);font-size:10px}.hotels{display:grid;gap:8px;margin-top:14px}.hotel{display:flex;justify-content:space-between;gap:12px;padding:13px;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);border-radius:7px;color:inherit;text-decoration:none}.hotel span{color:var(--accent);font-size:12px}.rsvp form{display:grid;gap:12px;margin-top:18px}.rsvp label{display:grid;gap:6px;color:color-mix(in srgb,var(--ink) 78%,transparent);font-size:12px;font-weight:600}.rsvp input,.rsvp select,.rsvp textarea{width:100%;min-height:44px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);border-radius:6px;padding:10px;background:#fff;font:16px Inter,Arial,sans-serif}.rsvp textarea{min-height:80px}.rsvp fieldset{display:grid;gap:8px;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:7px;padding:12px}.rsvp fieldset label{display:flex;align-items:center;gap:8px}.rsvp fieldset input{width:18px;min-height:18px}.bot{display:none}.thanks{padding:12px;border-radius:6px;background:var(--soft);color:var(--ink)!important}.footer{text-align:center;padding:36px 20px 60px;color:color-mix(in srgb,var(--ink) 65%,transparent);font:italic 18px "Cormorant Garamond",Georgia,serif}.theme-garden .hero-copy{width:min(88vw,540px)}.theme-garden .hero h1{font-style:italic}.theme-chateau .section{border-radius:24px}.theme-chateau .hero-copy{padding:24px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);backdrop-filter:blur(3px)}.theme-blacktie .hero:after{background:linear-gradient(180deg,rgba(5,5,5,.15),rgba(5,5,5,.66))}.theme-blacktie .hero-copy{color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.65)}.theme-blacktie .section{border-radius:0}.theme-blacktie .section h2{text-transform:uppercase;letter-spacing:.04em}.theme-modern .hero{align-items:end}.theme-modern .hero-copy{text-align:left;margin:0 auto 4vh}.theme-modern .hero h1{font-style:normal}.theme-modern .section{border-radius:3px}.theme-modern .section h2{font-style:normal}@keyframes drift{from{transform:scale(1.01) translateY(-2px)}to{transform:scale(1.035) translateY(5px)}}@media(max-width:480px){.hero h1{font-size:clamp(39px,11vw,54px)}.facts,.map-buttons{grid-template-columns:1fr}.palette{grid-template-columns:repeat(3,1fr)}}
-.languages{position:fixed;z-index:30;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:4px;border:1px solid rgba(50,45,42,.14);border-radius:999px;background:rgba(255,255,255,.82);backdrop-filter:blur(10px)}.languages button{min-width:38px;height:29px;border:0;border-radius:999px;background:transparent;color:#514b47;font-size:10px;font-weight:700}.languages button.active{background:var(--accent);color:#fff}.couple-photo{position:absolute;z-index:1;margin:0;overflow:hidden;border:8px solid var(--paper);background:var(--paper);box-shadow:0 18px 40px rgba(35,30,28,.2)}.couple-photo img{width:100%;height:100%;object-fit:cover}.hero-copy,.theme-letterpress .hero-copy,.theme-botanical .hero-copy,.theme-editorial .hero-copy,.theme-destination .hero-copy,.theme-playful .hero-copy,.theme-beach .hero-copy{width:min(90vw,620px);margin:0 auto;text-align:center}.theme-letterpress .couple-photo{width:34%;aspect-ratio:4/5;right:5%;bottom:5%;transform:rotate(2deg)}.theme-botanical .couple-photo{width:36%;aspect-ratio:4/5;right:5%;bottom:5%;border-radius:50% 50% 45% 45%}.theme-editorial .couple-photo{width:34%;aspect-ratio:4/5;right:5%;bottom:5%;border:5px solid #f3eadf;opacity:.9}.theme-destination .couple-photo{width:38%;aspect-ratio:5/4;right:5%;bottom:5%;transform:rotate(-3deg);border-width:10px 10px 28px}.theme-playful .couple-photo{width:34%;aspect-ratio:1;right:5%;bottom:7%;border-radius:50%;transform:rotate(4deg)}.theme-letterpress .hero-copy,.theme-editorial .hero-copy,.theme-beach.has-couple-background .hero-copy{color:#fff8ed;text-shadow:0 2px 20px rgba(18,10,7,.72)}.theme-letterpress .open,.theme-editorial .open,.theme-beach.has-couple-background .open{border-color:rgba(255,248,237,.46);background:rgba(45,27,20,.35);color:#fff8ed}.theme-letterpress .hero h1{font-weight:500}.theme-botanical .hero h1{font-style:italic}.theme-editorial .hero:after{background:linear-gradient(180deg,rgba(15,4,7,.08),rgba(15,4,7,.28))}.theme-beach.has-couple-background .hero:after{background:linear-gradient(180deg,rgba(10,15,20,.08),rgba(10,15,20,.42))}.theme-editorial .section{border-radius:0}.theme-editorial .section h2{text-transform:uppercase;letter-spacing:.04em}.theme-playful .section{border-radius:18px}@media(max-width:480px){.hero-copy,.theme-letterpress .hero-copy,.theme-botanical .hero-copy,.theme-editorial .hero-copy,.theme-destination .hero-copy,.theme-playful .hero-copy,.theme-beach .hero-copy{width:92vw}.couple-photo{max-width:145px}}
+*{box-sizing:border-box}:root{--paper:${paper};--accent:${accent};--soft:${soft};--ink:${ink}}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif}.hero{position:relative;min-height:100svh;display:grid;place-items:center;padding:70px 22px 42px;overflow:hidden}.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:drift 18s ease-in-out infinite alternate}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.08) 55%,rgba(40,35,32,.26))}.hero-copy{position:relative;z-index:1;width:min(94vw,620px);text-align:center;color:var(--ink);text-shadow:0 1px 2px rgba(255,255,255,.9)}.hero .kicker{font-size:15px;font-weight:600;letter-spacing:.15em;text-transform:uppercase}.hero h1{margin:14px 0 12px;font:500 clamp(50px,14vw,88px)/1.05 "Cormorant Garamond",Georgia,serif;white-space:nowrap}.hero h1 i{font-size:.68em;font-weight:400;padding:0 .08em}.hero .date{font:600 18px/1.2 "Cormorant Garamond",Georgia,serif;letter-spacing:.12em;text-transform:uppercase}.hero .place{margin-top:8px;font:italic 20px/1.2 "Cormorant Garamond",Georgia,serif}.open{display:inline-block;margin-top:30px;padding:11px 18px;border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);border-radius:999px;background:color-mix(in srgb,var(--paper) 78%,transparent);color:inherit;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}.music{position:fixed;right:15px;bottom:15px;z-index:20;width:44px;height:44px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);border-radius:50%;background:color-mix(in srgb,var(--paper) 88%,transparent);color:var(--ink);font-size:18px}.section{width:min(720px,calc(100% - 28px));margin:14px auto;padding:36px 22px;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:10px;background:color-mix(in srgb,var(--paper) 38%,white)}.section h2{margin:0 0 10px;font:600 clamp(34px,9vw,52px)/1 "Cormorant Garamond",Georgia,serif}.section p{color:color-mix(in srgb,var(--ink) 68%,transparent);line-height:1.65}.eyebrow{margin:0 0 8px!important;color:var(--accent)!important;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}.message{white-space:pre-line;text-align:center}.venue-photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:7px}.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.fact{padding:12px;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);border-radius:7px}.fact strong,.fact span{display:block}.fact span{margin-top:4px;color:color-mix(in srgb,var(--ink) 68%,transparent);font-size:13px}.map-buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}.map-buttons a,.rsvp button,.gift-links a,.contact a{min-height:46px;display:grid;place-items:center;border:1px solid var(--accent);border-radius:6px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700}.map-buttons a+ a,.gift-links a+ a{color:var(--accent);background:transparent}.timeline{list-style:none;padding:0;margin:18px 0 0}.timeline li{display:grid;grid-template-columns:90px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}.timeline time{font-weight:700;color:var(--accent)}.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:18px}.palette div{text-align:center}.palette i{display:block;aspect-ratio:1;border-radius:50%;border:1px solid rgba(0,0,0,.08)}.palette span{display:block;margin-top:6px;color:color-mix(in srgb,var(--ink) 68%,transparent);font-size:10px}.hotels{display:grid;gap:8px;margin-top:14px}.hotel{display:flex;justify-content:space-between;gap:12px;padding:13px;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);border-radius:7px;color:inherit;text-decoration:none}.hotel span{color:var(--accent);font-size:12px}.gift-bank{display:grid;gap:5px;margin:18px 0;padding:15px;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:7px;background:var(--soft)}.gift-bank small{color:color-mix(in srgb,var(--ink) 62%,transparent)}.gift-bank code{padding:9px 0;font:600 14px Inter,Arial,sans-serif;word-break:break-all}.gift-bank button{justify-self:start;padding:8px 11px;border:1px solid var(--accent);border-radius:5px;background:transparent;color:var(--accent);font-weight:700}.gift-links{display:grid;grid-template-columns:1fr 1fr;gap:9px}.faq details{padding:13px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}.faq summary{cursor:pointer;font-weight:700}.faq details p{margin-bottom:0}.contact{text-align:center}.contact a{margin-top:16px}.rsvp form{display:grid;gap:12px;margin-top:18px}.rsvp label{display:grid;gap:6px;color:color-mix(in srgb,var(--ink) 78%,transparent);font-size:12px;font-weight:600}.rsvp input,.rsvp select,.rsvp textarea{width:100%;min-height:44px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);border-radius:6px;padding:10px;background:#fff;font:16px Inter,Arial,sans-serif}.rsvp textarea{min-height:80px}.rsvp fieldset{display:grid;gap:8px;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:7px;padding:12px}.rsvp fieldset label{display:flex;align-items:center;gap:8px}.rsvp fieldset input{width:18px;min-height:18px}.bot{display:none}.thanks{padding:12px;border-radius:6px;background:var(--soft);color:var(--ink)!important}.footer{text-align:center;padding:36px 20px 60px;color:color-mix(in srgb,var(--ink) 65%,transparent);font:italic 18px "Cormorant Garamond",Georgia,serif}.theme-garden .hero-copy{width:min(88vw,540px)}.theme-garden .hero h1{font-style:italic}.theme-chateau .section{border-radius:24px}.theme-chateau .hero-copy{padding:24px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);backdrop-filter:blur(3px)}.theme-blacktie .hero:after{background:linear-gradient(180deg,rgba(5,5,5,.15),rgba(5,5,5,.66))}.theme-blacktie .hero-copy{color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.65)}.theme-blacktie .section{border-radius:0}.theme-blacktie .section h2{text-transform:uppercase;letter-spacing:.04em}.theme-modern .hero{align-items:end}.theme-modern .hero-copy{text-align:left;margin:0 auto 4vh}.theme-modern .hero h1{font-style:normal}.theme-modern .section{border-radius:3px}.theme-modern .section h2{font-style:normal}@keyframes drift{from{transform:scale(1.01) translateY(-2px)}to{transform:scale(1.035) translateY(5px)}}@media(max-width:480px){.hero h1{font-size:clamp(39px,11vw,54px)}.facts,.map-buttons,.gift-links{grid-template-columns:1fr}.palette{grid-template-columns:repeat(3,1fr)}}
+.languages{position:fixed;z-index:30;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:4px;border:1px solid rgba(50,45,42,.14);border-radius:999px;background:rgba(255,255,255,.82);backdrop-filter:blur(10px)}.languages button{min-width:38px;height:29px;border:0;border-radius:999px;background:transparent;color:#514b47;font-size:10px;font-weight:700}.languages button.active{background:var(--accent);color:#fff}.hero:has(.couple-photo){grid-template-rows:auto auto;align-content:center;gap:20px}.couple-photo{position:relative;z-index:1;width:min(210px,48vw);aspect-ratio:4/5;margin:0 auto;overflow:hidden;border:7px solid color-mix(in srgb,var(--paper) 88%,white);border-radius:3px;background:var(--paper);box-shadow:0 22px 55px rgba(35,30,28,.24)}.couple-photo img{width:100%;height:100%;object-fit:cover}.hero-copy,.theme-letterpress .hero-copy,.theme-botanical .hero-copy,.theme-editorial .hero-copy,.theme-destination .hero-copy,.theme-playful .hero-copy,.theme-beach .hero-copy{width:min(90vw,620px);margin:0 auto;text-align:center}.theme-botanical .couple-photo{border-radius:48% 48% 8px 8px}.theme-editorial .couple-photo{border-width:4px;border-color:#f3eadf}.theme-destination .couple-photo{width:min(240px,56vw);aspect-ratio:5/4;border-width:8px 8px 25px}.theme-playful .couple-photo{aspect-ratio:1;border-radius:50%}.theme-letterpress .hero-copy,.theme-editorial .hero-copy,.theme-beach.has-couple-background .hero-copy{color:#fff8ed;text-shadow:0 2px 20px rgba(18,10,7,.72)}.theme-letterpress .open,.theme-editorial .open,.theme-beach.has-couple-background .open{border-color:rgba(255,248,237,.46);background:rgba(45,27,20,.35);color:#fff8ed}.theme-letterpress .hero h1{font-weight:500}.theme-botanical .hero h1{font-style:italic}.theme-editorial .hero:after{background:linear-gradient(180deg,rgba(15,4,7,.08),rgba(15,4,7,.28))}.theme-beach.has-couple-background .hero:after{background:linear-gradient(180deg,rgba(10,15,20,.08),rgba(10,15,20,.42))}.theme-editorial .section{border-radius:0}.theme-editorial .section h2{text-transform:uppercase;letter-spacing:.04em}.theme-playful .section{border-radius:18px}@media(max-width:480px){.hero-copy,.theme-letterpress .hero-copy,.theme-botanical .hero-copy,.theme-editorial .hero-copy,.theme-destination .hero-copy,.theme-playful .hero-copy,.theme-beach .hero-copy{width:92vw}.hero:has(.couple-photo){gap:14px}.couple-photo{width:min(155px,43vw)}}
 </style></head><body class="${themeClass}">
-${musicButton}${languageButtons}${couplePhotoHtml}
-<header class="hero"><img src="${attr(hero)}" alt=""><div class="hero-copy"><div class="kicker" data-t="save">Save our date</div><h1>${esc(config.firstName)} <i>&amp;</i> ${esc(config.secondName)}</h1><div class="date">${esc(config.dateLabel)}</div><div class="place">${esc(config.placeLabel)}</div><a class="open" href="#welcome" data-t="open">Open invitation</a></div></header>
+${musicButton}${languageButtons}
+<header class="hero"><img src="${attr(hero)}" alt="">${couplePhotoHtml}<div class="hero-copy"><div class="kicker" data-t="save">Save our date</div><h1>${esc(config.firstName)} <i>&amp;</i> ${esc(config.secondName)}</h1><div class="date">${esc(config.dateLabel)}</div><div class="place">${esc(config.placeLabel)}</div><a class="open" href="#welcome" data-t="open">Open invitation</a></div></header>
 <main>
 <section class="section message" id="welcome"><p class="eyebrow" data-t="note">${esc(config.messageTitle)}</p><p data-t="message">${esc(config.message)}</p></section>
 <section class="section"><p class="eyebrow" data-t="details">Details of the day</p><h2>${esc(config.venueName)}</h2><img class="venue-photo" src="${attr(venue)}" alt="${attr(config.venueName)}"><div class="facts"><div class="fact"><strong data-t="date">Date</strong><span>${esc(config.dateLabel)}</span></div><div class="fact"><strong data-t="arrival">Arrival</strong><span>${esc(config.arrivalTime)}</span></div><div class="fact"><strong data-t="location">Location</strong><span>${esc(config.venueAddress)}</span></div><div class="fact"><strong data-t="region">Region</strong><span>${esc(config.venueRegion)}</span></div></div><div class="map-buttons"><a href="${attr(config.googleMapsUrl)}" target="_blank" rel="noopener">Google Maps</a><a href="${attr(config.appleMapsUrl)}" target="_blank" rel="noopener">Apple Maps</a></div></section>
 <section class="section"><p class="eyebrow" data-t="schedule">Schedule</p><h2 data-t="celebration">The celebration</h2><ul class="timeline">${timelineHtml}</ul></section>
 <section class="section"><p class="eyebrow" data-t="dress">Dress code</p><h2 data-t="wear">What to wear</h2><p>${esc(config.dressDescription)}</p><div class="palette">${colorsHtml}</div></section>
 <section class="section"><p class="eyebrow" data-t="travel">Travel</p><h2 data-t="stay">Arrival and stay</h2><p>${esc(config.parkingNote)}</p><p>${esc(config.rideNote)}</p>${hotelsHtml ? `<div class="hotels">${hotelsHtml}</div>` : ""}</section>
+${gifts}${faq}${contact}
 ${rsvp}
 </main><footer class="footer">${esc(config.firstName)} &amp; ${esc(config.secondName)}</footer>
 <script>
 const music=document.querySelector("audio"),musicButton=document.querySelector(".music");if(music&&musicButton){let primed=false;const play=async()=>{try{if(!primed){music.currentTime=${Number(config.musicStart)||0};primed=true}await music.play();musicButton.textContent="II"}catch(e){}};musicButton.addEventListener("click",()=>{if(music.paused)play();else{music.pause();musicButton.textContent="\\u266b"}});document.querySelector(".open").addEventListener("click",play)}
+document.querySelector(".copy-iban")?.addEventListener("click",async e=>{try{await navigator.clipboard.writeText(e.currentTarget.dataset.iban);e.currentTarget.textContent="Copied"}catch(error){}});
 const form=document.querySelector(".rsvp form");if(form){form.addEventListener("submit",async e=>{e.preventDefault();const body=new URLSearchParams(new FormData(form));try{const response=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body.toString()});if(!response.ok)throw new Error();form.hidden=true;document.querySelector(".thanks").hidden=false}catch(error){form.submit()}})}
 const translations=${JSON.stringify(activeTranslations)};function setLanguage(lang){const dict=translations[lang]||translations.en;document.documentElement.lang=lang;document.querySelectorAll("[data-t]").forEach(node=>{const value=dict[node.dataset.t];if(value)node.textContent=value});document.querySelectorAll("[data-lang]").forEach(button=>button.classList.toggle("active",button.dataset.lang===lang))}document.querySelectorAll("[data-lang]").forEach(button=>button.addEventListener("click",()=>setLanguage(button.dataset.lang)));setLanguage("en");
 <\/script></body></html>`;
@@ -787,6 +1074,29 @@ const translations=${JSON.stringify(activeTranslations)};function setLanguage(la
         box.hidden = !enabled[box.dataset.translation];
       });
     }
+    function updateOptionalFields() {
+      document.querySelectorAll("[data-controls]").forEach((toggle) => {
+        const target = document.getElementById(toggle.dataset.controls);
+        if (target) target.hidden = !toggle.checked;
+      });
+    }
+    document.querySelectorAll("[data-start-creating]").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.getElementById("welcomeScreen").classList.add("hidden");
+        setTimeout(() => document.querySelector('[data-field="firstName"]')?.focus(), 650);
+      });
+    });
+    document.querySelectorAll("[data-suggestion-target]").forEach((select) => {
+      select.addEventListener("change", () => {
+        if (!select.value) return;
+        const target = fields[select.dataset.suggestionTarget];
+        if (target) {
+          target.value = select.value;
+          target.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+        select.value = "";
+      });
+    });
     document.addEventListener("input", (event) => {
       if (event.target.matches("[data-field]")) {
         if (event.target.dataset.field === "firstName" || event.target.dataset.field === "secondName") {
@@ -796,7 +1106,7 @@ const translations=${JSON.stringify(activeTranslations)};function setLanguage(la
       } else syncRepeaterInput(event.target);
     });
     document.addEventListener("change", (event) => {
-      if (event.target.matches("[data-field]")) { updateTranslationFields(); updatePreview(); }
+      if (event.target.matches("[data-field]")) { updateTranslationFields(); updateOptionalFields(); updatePreview(); }
       syncRepeaterInput(event.target);
     });
     document.addEventListener("click", (event) => {
@@ -826,6 +1136,7 @@ const translations=${JSON.stringify(activeTranslations)};function setLanguage(la
       updatePreview();
     }
     document.getElementById("heroFile").addEventListener("change", (e) => setFile("hero", e.target));
+    document.getElementById("customBackgroundFile").addEventListener("change", (e) => setFile("customBackground", e.target));
     document.getElementById("venueFile").addEventListener("change", (e) => setFile("venue", e.target));
     document.getElementById("musicFile").addEventListener("change", (e) => setFile("music", e.target));
 
@@ -871,12 +1182,17 @@ const translations=${JSON.stringify(activeTranslations)};function setLanguage(la
         couplePhotoPath = `assets/couple-photo${extension(files.hero, ".jpg")}`;
         assets.file(couplePhotoPath.split("/").pop(), files.hero);
       }
+      let customBackgroundPath = "";
+      if (files.customBackground) {
+        customBackgroundPath = `assets/custom-background${extension(files.customBackground, ".jpg")}`;
+        assets.file(customBackgroundPath.split("/").pop(), files.customBackground);
+      }
       let musicPath = "";
       if (files.music) {
         musicPath = `assets/music${extension(files.music, ".mp3")}`;
         assets.file(musicPath.split("/").pop(), files.music);
       }
-      zip.file("index.html", invitationHtml(config, { hero: heroPath, couplePhoto: couplePhotoPath, venue: venuePath, music: musicPath }));
+      zip.file("index.html", invitationHtml(config, { hero: heroPath, customBackground: customBackgroundPath, couplePhoto: couplePhotoPath, venue: venuePath, music: musicPath }));
       zip.file("netlify.toml", "[build]\n  publish = \".\"\n\n[[headers]]\n  for = \"/*\"\n  [headers.values]\n    X-Frame-Options = \"SAMEORIGIN\"\n    X-Content-Type-Options = \"nosniff\"\n");
       return zip.generateAsync({ type: "blob", compression: "DEFLATE", compressionOptions: { level: 6 } });
     }
@@ -899,6 +1215,7 @@ const translations=${JSON.stringify(activeTranslations)};function setLanguage(la
     document.getElementById("payAndPublish").addEventListener("click", async () => {
       const config = currentConfig();
       if (!config.siteSlug) return publishStatus(uiText("Choose a website name first."), "error");
+      if (!config.legalConsent) return publishStatus("Please accept the Terms of Service and Privacy Policy first.", "error");
       const button = document.getElementById("payAndPublish");
       button.disabled = true; publishedLink.classList.remove("visible");
       try {
@@ -926,7 +1243,7 @@ const translations=${JSON.stringify(activeTranslations)};function setLanguage(la
     });
 
     loadLocal();
-    renderTimelineRows(); renderHotelRows(); renderColorRows(); renderDesignChoices(); updateTranslationFields();
+    renderTimelineRows(); renderHotelRows(); renderColorRows(); renderDesignChoices(); updateTranslationFields(); updateOptionalFields();
     showStep(0); setBuilderLanguage(builderLanguage); updatePreview();
   </script>
 </body>
