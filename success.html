@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Publishing your invitation</title>
   <style>
-    @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;600;700&display=swap");
     *{box-sizing:border-box}body{min-height:100vh;margin:0;display:grid;place-items:center;padding:24px;background:#f4f2ee;color:#302d2b;font-family:Inter,Arial,sans-serif}.card{width:min(520px,100%);padding:34px;border:1px solid #ddd7d0;border-radius:10px;background:#fff;text-align:center}.mark{width:48px;height:48px;margin:0 auto 18px;display:grid;place-items:center;border-radius:50%;background:#eaf0ea;color:#4f6754;font-weight:800}.card h1{margin:0;font:600 40px/1 "Cormorant Garamond",Georgia,serif}.card p{color:#716b66;line-height:1.6}.link{display:none;margin-top:20px;padding:13px;border-radius:6px;background:#596b5d;color:#fff;text-decoration:none;font-weight:700;word-break:break-all}.link.visible{display:block}.error{color:#994848}.qr{display:none;margin-top:24px;padding-top:22px;border-top:1px solid #e4ded6}.qr.visible{display:block}.qr h2{margin:0 0 6px;font:600 29px/1 "Cormorant Garamond",Georgia,serif}.qr canvas,.qr img{margin:15px auto;padding:8px;background:#fff;border:1px solid #ddd7d0}.download{display:inline-block;padding:10px 13px;border:1px solid #596b5d;border-radius:6px;color:#596b5d;background:#fff;font-weight:700;cursor:pointer}
   </style>
 </head>
@@ -22,7 +21,7 @@
       <button class="download" type="button" id="downloadQr">Download QR code</button>
     </section>
   </main>
-  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="vendor/qrcode.min.js"></script>
   <script>
     const draft = new URLSearchParams(location.search).get("draft");
     const title = document.getElementById("title");
