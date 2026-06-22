@@ -3,7 +3,7 @@
 The customer flow is:
 
 1. Customize the invitation for free.
-2. Click **Pay EUR 29 & publish**.
+2. Choose **EUR 29** or **USD 29** and click publish.
 3. Complete Lemon Squeezy checkout.
 4. The verified webhook publishes the generated ZIP through your Netlify account.
 5. The customer receives the finished website link.
@@ -18,7 +18,8 @@ Add these in the builder site's Netlify environment settings:
 
 - `LEMON_SQUEEZY_API_KEY`
 - `LEMON_SQUEEZY_STORE_ID`
-- `LEMON_SQUEEZY_VARIANT_ID`
+- `LEMON_SQUEEZY_VARIANT_ID_EUR`
+- `LEMON_SQUEEZY_VARIANT_ID_USD`
 - `LEMON_SQUEEZY_WEBHOOK_SECRET`
 - `INVITATION_NETLIFY_TOKEN`
 
@@ -28,7 +29,12 @@ Use a Netlify personal access token from your own seller account for `INVITATION
 
 Create one product called something like **Published Wedding Invitation Website**.
 
-Recommended launch price: **EUR 29 one time**.
+Create two one-time variants:
+
+- **EUR 29**
+- **USD 29**
+
+Copy both variant IDs into the matching Netlify environment variables.
 
 This positions the product above a downloadable Canva/HTML template but below premium bespoke wedding-website services. After reviews and proven demand, test EUR 39.
 

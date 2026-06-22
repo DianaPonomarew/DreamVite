@@ -99,6 +99,9 @@
     .price { flex: 0 0 auto; text-align: right; }
     .price strong { display: block; font: 600 38px/1 "Cormorant Garamond",Georgia,serif; }
     .price span { color: var(--muted); font-size: 10px; text-transform: uppercase; }
+    .currency-switch { display: inline-flex; gap: 3px; margin-top: 9px; padding: 3px; border: 1px solid #d8d2ca; border-radius: 6px; background: #fff; }
+    .currency-switch button { min-width: 49px; height: 30px; padding: 0 8px; border: 0; border-radius: 4px; color: #6d6761; background: transparent; font-size: 10px; font-weight: 800; }
+    .currency-switch button.active { color: #fff; background: var(--accent); }
     .included { display: grid; gap: 9px; margin: 18px 0; padding: 0; list-style: none; color: #595550; font-size: 13px; }
     .included li::before { content: "✓"; margin-right: 9px; color: #58715e; font-weight: 800; }
     .guest-list-explainer { margin: -2px 0 18px; padding: 11px 12px; border-radius: 6px; background: #eef2ee; color: #5d665f; font-size: 11px; line-height: 1.55; }
@@ -449,7 +452,14 @@ Your presence would mean more to us than we can say, and we would be so happy to
               <span class="launch-label">Launch price</span>
               <h2>Publish your invitation</h2>
             </div>
-            <div class="price"><strong>€29</strong><span>one time</span></div>
+            <div class="price">
+              <strong id="displayPrice">€29</strong><span>one time</span>
+              <div class="currency-switch" aria-label="Currency">
+                <button type="button" class="active" data-currency="EUR">EUR</button>
+                <button type="button" data-currency="USD">USD</button>
+              </div>
+              <input data-field="currency" type="hidden" value="EUR">
+            </div>
           </div>
           <ul class="included">
             <li>A personal website link ready to share</li>
@@ -645,6 +655,8 @@ Your presence would mean more to us than we can say, and we would be so happy to
       "Legal information":"Rechtliche Informationen",
       "View full invitation":"Komplette Einladung ansehen", "Full invitation preview":"Vollständige Einladungsvorschau", "Close preview":"Vorschau schließen",
       "View preview":"Vorschau ansehen",
+      "Currency":"Währung",
+      "Pay $29 & publish":"29 $ bezahlen und veröffentlichen",
       "One payment. No designer fees. No printing. No rebuilding every time a detail changes.":"Einmal zahlen. Keine Designagentur. Keine Druckkosten. Kein Neubeginn bei jeder Änderung.", "DreamVite stays interactive and up to date, so guests can reply, navigate and find everything in one beautiful place.":"DreamVite bleibt interaktiv und aktuell: Gäste können antworten, navigieren und alle Informationen an einem schönen Ort finden."
     });
     Object.assign(builderTranslations.es, {
@@ -660,6 +672,8 @@ Your presence would mean more to us than we can say, and we would be so happy to
       "Legal information":"Información legal",
       "View full invitation":"Ver invitación completa", "Full invitation preview":"Vista previa completa", "Close preview":"Cerrar vista previa",
       "View preview":"Ver vista previa",
+      "Currency":"Moneda",
+      "Pay $29 & publish":"Pagar 29 $ y publicar",
       "One payment. No designer fees. No printing. No rebuilding every time a detail changes.":"Un solo pago. Sin costes de diseñador, impresión ni rehacerlo todo con cada cambio.", "DreamVite stays interactive and up to date, so guests can reply, navigate and find everything in one beautiful place.":"DreamVite se mantiene interactivo y actualizado para que los invitados respondan y encuentren todo en un solo lugar."
     });
     Object.assign(builderTranslations.ru, {
@@ -675,6 +689,8 @@ Your presence would mean more to us than we can say, and we would be so happy to
       "Legal information":"Правовая информация",
       "View full invitation":"Посмотреть всё приглашение", "Full invitation preview":"Полный предпросмотр", "Close preview":"Закрыть предпросмотр",
       "View preview":"Открыть предпросмотр",
+      "Currency":"Валюта",
+      "Pay $29 & publish":"Оплатить 29 $ и опубликовать",
       "One payment. No designer fees. No printing. No rebuilding every time a detail changes.":"Один платёж. Без расходов на дизайнера, печать и переделку при каждом изменении.", "DreamVite stays interactive and up to date, so guests can reply, navigate and find everything in one beautiful place.":"DreamVite остаётся интерактивным и актуальным, чтобы гости могли ответить и найти всё в одном месте."
     });
     const suggestionValues = {
@@ -864,6 +880,18 @@ Your presence would mean more to us than we can say, and we would be so happy to
     };
     const fields = {};
     document.querySelectorAll("[data-field]").forEach((input) => fields[input.dataset.field] = input);
+    function updateCurrency(currency) {
+      const selected = currency === "USD" ? "USD" : "EUR";
+      fields.currency.value = selected;
+      const label = selected === "USD" ? "$29" : "€29";
+      document.getElementById("displayPrice").textContent = label;
+      setLocalizedText(document.getElementById("payAndPublish"), selected === "USD" ? "Pay $29 & publish" : "Pay €29 & publish");
+      document.querySelectorAll("[data-currency]").forEach((button) => button.classList.toggle("active", button.dataset.currency === selected));
+      saveLocal();
+    }
+    document.querySelectorAll("[data-currency]").forEach((button) => {
+      button.addEventListener("click", () => updateCurrency(button.dataset.currency));
+    });
 
     function renderDesignChoices() {
       const selected = fieldValue("theme") || "letterpress";
@@ -975,6 +1003,8 @@ Your presence would mean more to us than we can say, and we would be so happy to
         contactName: fieldValue("contactName"),
         contactPhone: fieldValue("contactPhone"),
         legalConsent: fieldValue("legalConsent"),
+        currency: fieldValue("currency") || "EUR",
+        checkoutLocale: builderLanguage,
         siteSlug: slugify(fieldValue("siteSlug") || `${fieldValue("firstName")}-${fieldValue("secondName")}`),
         theme: fieldValue("theme") || "letterpress",
         sitePalette: fieldValue("sitePalette") || "chicory",
@@ -1312,7 +1342,7 @@ const translations=${JSON.stringify(activeTranslations)};function setLanguage(la
 
     loadLocal();
     renderTimelineRows(); renderHotelRows(); renderColorRows(); renderDesignChoices(); updateTranslationFields(); updateOptionalFields();
-    showStep(0); setBuilderLanguage(builderLanguage); updatePreview();
+    showStep(0); setBuilderLanguage(builderLanguage); updateCurrency(fieldValue("currency")); updatePreview();
   </script>
 </body>
 </html>

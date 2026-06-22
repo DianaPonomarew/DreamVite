@@ -71,6 +71,7 @@ export default async (request) => {
     await drafts.setJSON(draftId, {
       siteSlug: draft.siteSlug,
       couple: draft.couple,
+      currency: draft.currency || "",
       status: "published",
       url,
       publishedAt: new Date().toISOString()

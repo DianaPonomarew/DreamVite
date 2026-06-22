@@ -12,9 +12,10 @@ export default async (request) => {
 
   const apiKey = Netlify.env.get("LEMON_SQUEEZY_API_KEY");
   const storeId = Netlify.env.get("LEMON_SQUEEZY_STORE_ID");
-  const variantId = Netlify.env.get("LEMON_SQUEEZY_VARIANT_ID");
+  const variantEur = Netlify.env.get("LEMON_SQUEEZY_VARIANT_ID_EUR") || Netlify.env.get("LEMON_SQUEEZY_VARIANT_ID");
+  const variantUsd = Netlify.env.get("LEMON_SQUEEZY_VARIANT_ID_USD");
   const siteUrl = Netlify.env.get("URL");
-  if (!apiKey || !storeId || !variantId || !siteUrl) {
+  if (!apiKey || !storeId || !variantEur || !siteUrl) {
     return json({ error: "Payment setup is not complete yet." }, 503);
   }
 
@@ -23,6 +24,11 @@ export default async (request) => {
   const config = body?.config;
   if (!zipBase64 || !config?.siteSlug) return json({ error: "Invitation data is incomplete." }, 400);
   if (zipBase64.length > 18_000_000) return json({ error: "Uploaded files are too large. Please use smaller images or music." }, 413);
+  const currency = config.currency === "USD" ? "USD" : "EUR";
+  const variantId = currency === "USD" ? variantUsd : variantEur;
+  if (!variantId) return json({ error: `${currency} checkout is not configured yet.` }, 503);
+  const supportedLocales = new Set(["de", "en", "es", "ru"]);
+  const checkoutLocale = supportedLocales.has(config.checkoutLocale) ? config.checkoutLocale : "en";
 
   const draftId = randomUUID();
   const drafts = getStore("invitation-drafts");
@@ -30,6 +36,7 @@ export default async (request) => {
     zipBase64,
     siteSlug: config.siteSlug,
     couple: `${config.firstName || ""} & ${config.secondName || ""}`.trim(),
+    currency,
     createdAt: new Date().toISOString(),
     status: "awaiting_payment"
   });
@@ -47,8 +54,10 @@ export default async (request) => {
         attributes: {
           checkout_data: { custom: { draft_id: draftId } },
           product_options: {
-            redirect_url: `${siteUrl}/success.html?draft=${encodeURIComponent(draftId)}`
-          }
+            redirect_url: `${siteUrl}/success.html?draft=${encodeURIComponent(draftId)}`,
+            enabled_variants: [Number(variantId)]
+          },
+          checkout_options: { locale: checkoutLocale }
         },
         relationships: {
           store: { data: { type: "stores", id: String(storeId) } },
