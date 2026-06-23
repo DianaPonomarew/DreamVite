@@ -127,8 +127,12 @@
     .welcome-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(22,29,35,.25),rgba(22,29,35,.55)), url("assets/classy-coastal-estate-opening.png") center/cover; animation: welcomeDrift 14s ease-in-out infinite alternate; }
     .welcome-copy { position: relative; width: min(680px,100%); padding: 34px 24px; color: #fff; text-align: center; text-shadow: 0 2px 22px rgba(0,0,0,.35); }
     .welcome-mark { margin-bottom: 18px; font: 600 18px/1 "Cormorant Garamond",Georgia,serif; letter-spacing: .18em; text-transform: uppercase; }
+    .welcome-category { margin-bottom: 16px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
     .welcome-copy h1 { margin: 0; font: 500 clamp(52px,11vw,92px)/.95 "Cormorant Garamond",Georgia,serif; }
     .welcome-copy p { max-width: 480px; margin: 22px auto 28px; font-size: 14px; line-height: 1.7; }
+    .welcome-steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin: -7px auto 25px; font-size: 11px; font-weight: 700; }
+    .welcome-steps span { position: relative; }
+    .welcome-steps span + span::before { content: "·"; position: absolute; left: -11px; opacity: .7; }
     .welcome-copy .btn { min-width: 210px; border-color: rgba(255,255,255,.72); background: rgba(255,255,255,.92); color: #34434b; }
     .welcome-languages { position: absolute; z-index: 3; top: 18px; right: 18px; margin: 0; padding: 4px; border: 1px solid rgba(255,255,255,.45); border-radius: 6px; background: rgba(255,255,255,.82); backdrop-filter: blur(10px); }
     .welcome-benefits { padding: 54px 24px 64px; color: #373532; background: #f7f4ee; }
@@ -146,7 +150,7 @@
     .suggestion-select { margin-bottom: 8px; color: #645f5a; background: #f8f7f5; font-size: 12px; }
     @keyframes welcomeDrift { from { transform: scale(1.01); } to { transform: scale(1.055) translateY(5px); } }
     @media (max-width: 720px) { .benefit-grid { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 480px) { .benefit-grid { grid-template-columns: 1fr; } .welcome-hero { min-height: 75svh; } }
+    @media (max-width: 480px) { .benefit-grid { grid-template-columns: 1fr; } .welcome-hero { min-height: 75svh; } .welcome-copy h1 { font-size: 52px; } .welcome-steps { display: grid; gap: 5px; } .welcome-steps span + span::before { content: none; } }
     .btn.purchase { width: 100%; min-height: 50px; font-size: 15px; }
     .centered { text-align: center; }
     .seller-tools { margin-top: 12px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 8px; background: rgba(255,255,255,.55); }
@@ -193,8 +197,12 @@
     <div class="welcome-hero">
       <div class="welcome-copy">
         <div class="welcome-mark">DreamVite</div>
-        <h1 id="welcomeTitle">One link. Your whole celebration.</h1>
-        <p>Build a cinematic wedding invitation in minutes. No designer, no coding and no scattered messages to your guests.</p>
+        <div class="welcome-category">Digital wedding invitation builder</div>
+        <h1 id="welcomeTitle">Create your digital wedding invitation.</h1>
+        <p>Design a beautiful wedding website, collect guest replies and share every important detail through one elegant link.</p>
+        <div class="welcome-steps" aria-label="How DreamVite works">
+          <span>1. Personalize</span><span>2. Preview</span><span>3. Publish &amp; share</span>
+        </div>
         <button class="btn" type="button" data-start-creating>Start creating yours</button>
       </div>
     </div>
@@ -611,6 +619,7 @@ Your presence would mean more to us than we can say, and we would be so happy to
     Object.assign(builderTranslations.de, {
       "Builder language":"Sprache des Builders", "Wedding invitation preview":"Vorschau der Hochzeitseinladung",
       "One link. Your whole celebration.":"Ein Link. Eure ganze Feier.", "Build a cinematic wedding invitation in minutes. No designer, no coding and no scattered messages to your guests.":"Erstellt in wenigen Minuten eine besondere Hochzeitseinladung. Ohne Designer, Programmierung oder verstreute Nachrichten an eure Gäste.", "Start creating yours":"Jetzt Einladung gestalten",
+      "Digital wedding invitation builder":"Builder für digitale Hochzeitseinladungen", "Create your digital wedding invitation.":"Erstellt eure digitale Hochzeitseinladung.", "Design a beautiful wedding website, collect guest replies and share every important detail through one elegant link.":"Gestaltet eine wunderschöne Hochzeitswebsite, sammelt die Antworten eurer Gäste und teilt alle wichtigen Informationen über einen eleganten Link.", "1. Personalize":"1. Personalisieren", "2. Preview":"2. Vorschau", "3. Publish & share":"3. Veröffentlichen & teilen",
       "Everything your invitation should be.":"Alles, was eure Einladung sein sollte.", "The feeling of a bespoke wedding website, without the agency price, printing costs or weeks of back and forth.":"Das Gefühl einer individuellen Hochzeitswebsite, ohne Agenturpreis, Druckkosten oder wochenlange Abstimmung.",
       "Share it instantly":"Sofort teilen", "Send one link by message, email or your included QR code.":"Ein Link per Nachricht, E-Mail oder als QR-Code.", "Made for mobile":"Für Smartphones gemacht", "No downloads. No tiny PDF text. Just tap and explore.":"Keine Downloads und keine winzige PDF-Schrift.", "Know who is coming":"Wissen, wer kommt", "Collect guest answers and seat numbers in one place.":"Antworten und Platzanzahl an einem Ort.", "Beautifully yours":"Ganz persönlich", "Personalize the style, colors, words, photos and music.":"Stil, Farben, Texte, Fotos und Musik anpassen.", "Every detail together":"Alle Details zusammen", "Maps, hotels, schedule, gifts and FAQs when needed.":"Karten, Hotels, Ablauf, Geschenke und FAQs.", "Four languages":"Vier Sprachen", "Welcome international guests with one invitation link.":"Internationale Gäste mit einem Link begrüßen.", "Create my DreamVite":"Meine DreamVite gestalten",
       "5. Extras":"5. Extras", "6. Publish":"6. Veröffentlichen", "Gift wishes":"Geschenkwünsche", "Helpful questions":"Hilfreiche Fragen", "Wedding-day contact":"Kontakt am Hochzeitstag",
@@ -623,6 +632,7 @@ Your presence would mean more to us than we can say, and we would be so happy to
     Object.assign(builderTranslations.es, {
       "Builder language":"Idioma del creador", "Wedding invitation preview":"Vista previa de la invitación",
       "One link. Your whole celebration.":"Un enlace. Toda vuestra celebración.", "Build a cinematic wedding invitation in minutes. No designer, no coding and no scattered messages to your guests.":"Cread una invitación de boda espectacular en minutos, sin diseñador, código ni mensajes dispersos.", "Start creating yours":"Crear vuestra invitación",
+      "Digital wedding invitation builder":"Creador de invitaciones de boda digitales", "Create your digital wedding invitation.":"Cread vuestra invitación de boda digital.", "Design a beautiful wedding website, collect guest replies and share every important detail through one elegant link.":"Diseñad una bonita web de boda, recibid las respuestas de los invitados y compartid todos los detalles con un elegante enlace.", "1. Personalize":"1. Personalizar", "2. Preview":"2. Vista previa", "3. Publish & share":"3. Publicar y compartir",
       "Everything your invitation should be.":"Todo lo que una invitación debería ser.", "The feeling of a bespoke wedding website, without the agency price, printing costs or weeks of back and forth.":"La sensación de una web a medida, sin precio de agencia, impresión ni semanas de cambios.", "Share it instantly":"Compartidla al instante", "Made for mobile":"Creada para móviles", "Know who is coming":"Sabed quién viene", "Beautifully yours":"Totalmente vuestra", "Every detail together":"Todos los detalles juntos", "Four languages":"Cuatro idiomas", "Create my DreamVite":"Crear mi DreamVite",
       "5. Extras":"5. Extras", "6. Publish":"6. Publicar", "Gift wishes":"Regalos", "Helpful questions":"Preguntas útiles", "Wedding-day contact":"Contacto de la boda",
       "Your Own Design":"Diseño propio", "Upload your own artwork or background":"Sube tu propio diseño o fondo", "Your own design background":"Fondo de diseño propio", "Upload a portrait background, ideally at least 1600 × 2400 px. Leave a calm area near the center so names and date stay easy to read.":"Sube un fondo vertical de al menos 1600 × 2400 px. Deja una zona tranquila en el centro para que los nombres y la fecha sean legibles.", "Light Text":"Texto claro", "Dark Text":"Texto oscuro", "Romantic Contrast":"Contraste romántico",
@@ -634,6 +644,7 @@ Your presence would mean more to us than we can say, and we would be so happy to
     Object.assign(builderTranslations.ru, {
       "Builder language":"Язык конструктора", "Wedding invitation preview":"Предпросмотр свадебного приглашения",
       "One link. Your whole celebration.":"Одна ссылка. Весь ваш праздник.", "Build a cinematic wedding invitation in minutes. No designer, no coding and no scattered messages to your guests.":"Создайте эффектное свадебное приглашение за несколько минут, без дизайнера, кода и множества сообщений.", "Start creating yours":"Создать приглашение",
+      "Digital wedding invitation builder":"Конструктор цифровых свадебных приглашений", "Create your digital wedding invitation.":"Создайте цифровое свадебное приглашение.", "Design a beautiful wedding website, collect guest replies and share every important detail through one elegant link.":"Создайте красивый свадебный сайт, соберите ответы гостей и поделитесь всеми важными деталями по одной элегантной ссылке.", "1. Personalize":"1. Настройте", "2. Preview":"2. Проверьте", "3. Publish & share":"3. Опубликуйте",
       "Everything your invitation should be.":"Всё, чем должно быть приглашение.", "The feeling of a bespoke wedding website, without the agency price, printing costs or weeks of back and forth.":"Индивидуальная свадебная страница без расходов на агентство, печать и долгих согласований.", "Share it instantly":"Отправляйте сразу", "Made for mobile":"Для любого телефона", "Know who is coming":"Знайте, кто придёт", "Beautifully yours":"Полностью ваше", "Every detail together":"Все детали вместе", "Four languages":"Четыре языка", "Create my DreamVite":"Создать DreamVite",
       "5. Extras":"5. Дополнения", "6. Publish":"6. Публикация", "Gift wishes":"Подарки", "Helpful questions":"Полезные вопросы", "Wedding-day contact":"Контакт в день свадьбы",
       "Your Own Design":"Свой дизайн", "Upload your own artwork or background":"Загрузите собственный дизайн или фон", "Your own design background":"Собственный фон", "Upload a portrait background, ideally at least 1600 × 2400 px. Leave a calm area near the center so names and date stay easy to read.":"Загрузите вертикальный фон размером не менее 1600 × 2400 пикселей. Оставьте спокойную область в центре, чтобы имена и дата легко читались.", "Light Text":"Светлый текст", "Dark Text":"Тёмный текст", "Romantic Contrast":"Романтичный контраст",
