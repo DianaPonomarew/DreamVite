@@ -45,7 +45,7 @@ async function deployInvitation(draftId, draft) {
   });
   if (!deployResponse.ok) throw new Error(`Could not deploy invitation: ${await deployResponse.text()}`);
   const deploy = await deployResponse.json();
-  return deploy.ssl_url || site.ssl_url || site.url;
+  return { url: deploy.ssl_url || site.ssl_url || site.url, siteId: site.id };
 }
 
 export default async (request) => {
@@ -67,16 +67,19 @@ export default async (request) => {
 
   try {
     await drafts.setJSON(draftId, { ...draft, status: "publishing" });
-    const url = await deployInvitation(draftId, draft);
+    const published = await deployInvitation(draftId, draft);
     await drafts.setJSON(draftId, {
       siteSlug: draft.siteSlug,
       couple: draft.couple,
       currency: draft.currency || "",
+      accessKey: draft.accessKey,
+      locale: draft.locale || "en",
+      siteId: published.siteId,
       status: "published",
-      url,
+      url: published.url,
       publishedAt: new Date().toISOString()
     });
-    return json({ ok: true, url });
+    return json({ ok: true, url: published.url });
   } catch (error) {
     await drafts.setJSON(draftId, { ...draft, status: "failed", error: error.message });
     console.error(error);

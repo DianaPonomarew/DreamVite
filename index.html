@@ -41,10 +41,24 @@
     .steps::-webkit-scrollbar { display: none; }
     .step { flex: 0 0 auto; min-height: 36px; padding: 0 13px; border: 1px solid var(--line); border-radius: 6px; color: #625d59; background: var(--white); font-size: 12px; font-weight: 600; }
     .step.active { color: #fff; border-color: var(--accent); background: var(--accent); }
+    .mobile-progress { display: none; margin-bottom: 18px; }
+    .mobile-progress-copy { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 9px; }
+    .mobile-progress-copy span { color: var(--muted); font-size: 11px; font-weight: 700; }
+    .mobile-progress-copy strong { color: #3f4f48; font: 600 19px/1.1 "Cormorant Garamond",Georgia,serif; text-align: right; }
+    .mobile-progress-track { height: 4px; overflow: hidden; border-radius: 4px; background: #e3e6e1; }
+    .mobile-progress-track i { display: block; width: 20%; height: 100%; border-radius: inherit; background: var(--accent); transition: width .3s ease; }
     .panel { display: none; }
     .panel.active { display: block; }
     .section { margin-bottom: 14px; padding: 17px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); }
     .section h2 { margin: 0 0 14px; font: 600 22px/1.1 "Cormorant Garamond", Georgia, serif; }
+    details.optional-section { padding: 0; }
+    details.optional-section > summary { min-height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 17px; cursor: pointer; list-style: none; }
+    details.optional-section > summary::-webkit-details-marker { display: none; }
+    details.optional-section > summary::after { content: "+"; flex: 0 0 auto; width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: #6d6761; font-size: 18px; }
+    details.optional-section[open] > summary::after { content: "−"; }
+    details.optional-section > summary strong { display: block; font: 600 20px/1.1 "Cormorant Garamond", Georgia, serif; }
+    details.optional-section > summary small { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; font-weight: 500; }
+    .optional-content { padding: 0 17px 17px; border-top: 1px solid #eee9e3; }
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .full { grid-column: 1 / -1; }
     label { display: grid; gap: 6px; color: #5e5955; font-size: 12px; font-weight: 600; }
@@ -150,6 +164,7 @@
     .suggestion-select { margin-bottom: 8px; color: #645f5a; background: #f8f7f5; font-size: 12px; }
     @keyframes welcomeDrift { from { transform: scale(1.01); } to { transform: scale(1.055) translateY(5px); } }
     @media (max-width: 720px) { .benefit-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 680px) { .steps { display: none; } .mobile-progress { display: block; } }
     @media (max-width: 480px) { .benefit-grid { grid-template-columns: 1fr; } .welcome-hero { min-height: 82svh; } .welcome-copy { padding-inline: 8px; } .welcome-copy h1 { font-size: 47px; } .welcome-copy p { font-size: 14px; } .welcome-steps { gap: 5px; } }
     .btn.purchase { width: 100%; min-height: 50px; font-size: 15px; }
     .centered { text-align: center; }
@@ -198,8 +213,8 @@
       <div class="welcome-copy">
         <div class="welcome-mark">DreamVite</div>
         <div class="welcome-category">Your interactive wedding invitation</div>
-        <h1 id="welcomeTitle">More than an invitation. Your entire wedding in one link.</h1>
-        <p>Instead of a static template, create an interactive wedding website with guest replies, maps, music, four languages and a downloadable QR code — for one simple payment of €29 or $29.</p>
+        <h1 id="welcomeTitle">Your wedding invitation. Ready in 5 steps.</h1>
+        <p>Create a beautiful wedding website with guest replies, maps, music and a QR code. One link, one payment.</p>
         <div class="welcome-steps" aria-label="How DreamVite works">
           <span>Guest list included</span>
           <span>Maps &amp; hotels</span>
@@ -226,7 +241,7 @@
           <article class="benefit"><strong>Four languages</strong><p>Welcome international guests with one invitation link.</p></article>
         </div>
         <div class="welcome-proof">
-          <p><strong>One payment. No designer fees. No printing. No rebuilding every time a detail changes.</strong><br>DreamVite stays interactive and up to date, so guests can reply, navigate and find everything in one beautiful place.</p>
+          <p><strong>One payment. No designer fees. No printing. One clear place for every wedding detail.</strong><br>DreamVite keeps the guest experience simple: reply, navigate and find everything in one beautiful place.</p>
           <button class="btn" type="button" data-start-creating>Create my DreamVite</button>
         </div>
         <footer class="site-legal welcome-legal">
@@ -250,18 +265,21 @@
         <button type="button" data-builder-lang="ru">RU</button>
       </nav>
       <header class="editor-head">
-        <h1>Invitation Builder</h1>
-        <p>Create your invitation, preview every detail, then publish it under its own private link.</p>
+        <h1>Let's create your invitation.</h1>
+        <p>Start with the essentials. Everything marked optional can be skipped and added later.</p>
       </header>
 
       <nav class="steps" aria-label="Builder sections">
-        <button class="step active" data-step="basics">1. Basics</button>
-        <button class="step" data-step="location">2. Location</button>
+        <button class="step active" data-step="basics">1. Your story</button>
+        <button class="step" data-step="location">2. Place &amp; travel</button>
         <button class="step" data-step="design">3. Design</button>
-        <button class="step" data-step="rsvp">4. Guest list</button>
-        <button class="step" data-step="extras">5. Extras</button>
-        <button class="step" data-step="publish">6. Publish</button>
+        <button class="step" data-step="guests">4. Guests &amp; extras</button>
+        <button class="step" data-step="publish">5. Review &amp; publish</button>
       </nav>
+      <div class="mobile-progress" aria-live="polite">
+        <div class="mobile-progress-copy"><span id="mobileStepCount">1 / 5</span><strong id="mobileStepName">Your story</strong></div>
+        <div class="mobile-progress-track" aria-hidden="true"><i id="mobileProgressBar"></i></div>
+      </div>
 
       <section class="panel active" data-panel="basics">
         <div class="section">
@@ -270,8 +288,6 @@
             <label>First name <input data-field="firstName" value="Olivia"></label>
             <label>Second name <input data-field="secondName" value="James"></label>
             <label>Date shown <input data-field="dateLabel" value="September 2027"></label>
-            <label>Arrival time <input data-field="arrivalTime" value="3:30 PM"></label>
-            <label class="full">Short place label <input data-field="placeLabel" value="Villa Aurelia, Tuscany"></label>
           </div>
         </div>
         <div class="section">
@@ -291,8 +307,9 @@ That includes you.
 Your presence would mean more to us than we can say, and we would be so happy to celebrate this moment with you.</textarea>
           </label>
         </div>
-        <div class="section">
-          <h2>Guest languages</h2>
+        <details class="section optional-section">
+          <summary><span><strong>Guest languages</strong><small>Optional · English is included</small></span></summary>
+          <div class="optional-content">
           <p class="hint">Choose the languages guests can switch between. Standard invitation labels are translated automatically.</p>
           <div class="language-options">
             <label><input data-field="langEn" type="checkbox" checked disabled> English</label>
@@ -305,12 +322,15 @@ Your presence would mean more to us than we can say, and we would be so happy to
             <div class="translation-box" data-translation="es" hidden><h3>Spanish personal message</h3><label>Heading<input data-field="messageTitleEs" value="Un mensaje de nosotros"></label><label>Message<textarea data-field="messageEs"></textarea></label></div>
             <div class="translation-box" data-translation="ru" hidden><h3>Russian personal message</h3><label>Heading<input data-field="messageTitleRu" value="Несколько слов от нас"></label><label>Message<textarea data-field="messageRu"></textarea></label></div>
           </div>
-        </div>
-        <div class="section">
-          <h2>Schedule</h2>
+          </div>
+        </details>
+        <details class="section optional-section">
+          <summary><span><strong>Schedule</strong><small>Optional · Add the timeline later</small></span></summary>
+          <div class="optional-content">
           <div id="timelineRows"></div>
           <button class="btn secondary" type="button" id="addTimeline">Add schedule item</button>
-        </div>
+          </div>
+        </details>
       </section>
 
       <section class="panel" data-panel="location">
@@ -319,14 +339,17 @@ Your presence would mean more to us than we can say, and we would be so happy to
           <div class="grid">
             <label>Venue name <input data-field="venueName" value="Villa Aurelia"></label>
             <label>City / region <input data-field="venueRegion" value="Tuscany, Italy"></label>
+            <label>Arrival time <input data-field="arrivalTime" value="3:30 PM"></label>
+            <label>Short place label <input data-field="placeLabel" value="Villa Aurelia, Tuscany"></label>
             <label class="full">Address shown to guests <input data-field="venueAddress" value="Via della Villa 12, Tuscany"></label>
             <label class="full">Google Maps link <input data-field="googleMapsUrl" value="https://www.google.com/maps/search/?api=1&query=Villa%20Aurelia%20Tuscany"></label>
             <label class="full">Apple Maps link <input data-field="appleMapsUrl" value="https://maps.apple.com/?q=Villa%20Aurelia%20Tuscany"></label>
           </div>
           <p class="hint">Paste the exact share links from Google Maps and Apple Maps. Both buttons appear separately on the invitation.</p>
         </div>
-        <div class="section">
-          <h2>Travel information</h2>
+        <details class="section optional-section">
+          <summary><span><strong>Travel information</strong><small>Optional · Parking and arrival notes</small></span></summary>
+          <div class="optional-content">
           <select class="suggestion-select" data-suggestion-target="parkingNote">
             <option value="">Choose an arrival-note suggestion...</option>
             <option value="Parking and final arrival instructions will be shared with guests before the celebration.">Simple parking note</option>
@@ -335,25 +358,29 @@ Your presence would mean more to us than we can say, and we would be so happy to
           </select>
           <label>Arrival and parking note <textarea data-field="parkingNote">Parking and final arrival instructions will be shared with guests before the celebration.</textarea></label>
           <label>Ride note <textarea data-field="rideNote">Please consider Uber, Lyft or carpooling if you will be drinking.</textarea></label>
-        </div>
-        <div class="section">
-          <h2>Accommodation</h2>
+          </div>
+        </details>
+        <details class="section optional-section">
+          <summary><span><strong>Accommodation</strong><small>Optional · Recommend nearby hotels</small></span></summary>
+          <div class="optional-content">
           <div id="hotelRows"></div>
           <button class="btn secondary" type="button" id="addHotel">Add hotel</button>
-        </div>
+          </div>
+        </details>
       </section>
 
       <section class="panel" data-panel="design">
         <div class="section">
           <h2>Choose your invitation style</h2>
-          <p class="hint">Five curated designs. Each one changes the typography, composition and atmosphere, not only the colors.</p>
+          <p class="hint">Choose a complete style first. You can adjust colors and add personal photos afterwards.</p>
           <input data-field="theme" type="hidden" value="letterpress">
           <input data-field="sitePalette" type="hidden" value="chicory">
           <div class="design-grid" id="designChoices"></div>
           <div class="palette-options" id="paletteChoices"></div>
         </div>
-        <div class="section">
-          <h2>Images and music</h2>
+        <details class="section optional-section">
+          <summary><span><strong>Photos &amp; music</strong><small>Optional · Personalize the atmosphere</small></span></summary>
+          <div class="optional-content">
           <div class="grid">
             <label>Optional couple photo <input id="heroFile" type="file" accept="image/*"></label>
             <label id="customBackgroundField" hidden>Your own design background <input id="customBackgroundFile" type="file" accept="image/*"></label>
@@ -363,9 +390,11 @@ Your presence would mean more to us than we can say, and we would be so happy to
           </div>
           <p class="hint" id="customBackgroundHint" hidden>Upload a portrait background, ideally at least 1600 × 2400 px. Leave a calm area near the center so names and date stay easy to read.</p>
           <p class="hint">Every style is complete without a photo. If you add one, it appears in a position designed specifically for that style. Only upload music you have permission to use commercially.</p>
-        </div>
-        <div class="section">
-          <h2>Dress code</h2>
+          </div>
+        </details>
+        <details class="section optional-section">
+          <summary><span><strong>Dress code</strong><small>Optional · Add colors and wording</small></span></summary>
+          <div class="optional-content">
           <select class="suggestion-select" data-suggestion-target="dressDescription">
             <option value="">Choose a dress-code suggestion...</option>
             <option value="Formal attire, black tie optional. Soft, refined colors are welcome.">Formal and refined</option>
@@ -375,10 +404,11 @@ Your presence would mean more to us than we can say, and we would be so happy to
           </select>
           <label>Description <textarea data-field="dressDescription">Formal attire, black tie optional. Soft, refined colors are welcome.</textarea></label>
           <div class="colors" id="colorRows"></div>
-        </div>
+          </div>
+        </details>
       </section>
 
-      <section class="panel" data-panel="rsvp">
+      <section class="panel" data-panel="guests">
         <div class="section">
           <div class="toggle-line">
             <div>
@@ -388,29 +418,28 @@ Your presence would mean more to us than we can say, and we would be so happy to
             <input data-field="rsvpEnabled" type="checkbox" checked aria-label="Enable guest replies">
           </div>
           <div class="grid">
-            <label class="full">Question style
-              <select class="suggestion-select" data-suggestion-target="rsvpTitle">
-                <option value="">Choose a question...</option>
-                <option value="Will you be there?">Will you be there?</option>
-                <option value="Can we save you a place?">Can we save you a place?</option>
-                <option value="Will you celebrate with us?">Will you celebrate with us?</option>
-              </select>
-            </label>
-            <label>Question shown to guests <input data-field="rsvpTitle" value="Will you be there?"></label>
+            <label>Question shown to guests <input data-field="rsvpTitle" list="rsvpSuggestions" value="Will you be there?"></label>
+            <datalist id="rsvpSuggestions" data-suggestion-target="rsvpTitle">
+              <option value="Will you be there?"></option>
+              <option value="Can we save you a place?"></option>
+              <option value="Will you celebrate with us?"></option>
+            </datalist>
             <label>Deadline <input data-field="rsvpDeadline" value="Please reply by June 1, 2027"></label>
-            <label class="full">Confirmation message <input data-field="rsvpThanks" value="Thank you. Your answer has been received."></label>
           </div>
         </div>
-        <div class="section">
-          <h2>Guest fields</h2>
+        <details class="section optional-section">
+          <summary><span><strong>Guest form options</strong><small>Optional · Keep it simple or ask for more</small></span></summary>
+          <div class="optional-content">
+          <label>Confirmation message <input data-field="rsvpThanks" value="Thank you. Your answer has been received."></label>
           <div class="toggle-line"><span>Name</span><input type="checkbox" checked disabled></div>
           <div class="toggle-line"><span>Attendance</span><input type="checkbox" checked disabled></div>
           <div class="toggle-line"><span>Number of guests</span><input data-field="askGuestCount" type="checkbox" checked></div>
           <div class="toggle-line"><span>Dietary note</span><input data-field="askDietary" type="checkbox"></div>
-        </div>
+          </div>
+        </details>
       </section>
 
-      <section class="panel" data-panel="extras">
+      <section class="panel" data-panel="guests">
         <div class="section">
           <div class="toggle-line">
             <div><h2>Gift wishes</h2><p class="hint">Optional. Show only the methods the couple wants to share.</p></div>
@@ -457,7 +486,7 @@ Your presence would mean more to us than we can say, and we would be so happy to
         <div class="section">
           <h2>Website address</h2>
           <label>Preferred website name <input data-field="siteSlug" value="olivia-and-james" pattern="[a-z0-9-]+"></label>
-          <p class="hint">Your public link will look like <strong>https://olivia-and-james.netlify.app</strong>, if the name is available.</p>
+          <p class="hint">Your public link will look like <strong id="siteSlugExample">https://olivia-and-james.netlify.app</strong>, if the name is available.</p>
         </div>
         <div class="section purchase-card">
           <div class="purchase-head">
@@ -485,6 +514,7 @@ Your presence would mean more to us than we can say, and we would be so happy to
           </ul>
           <p class="guest-list-explainer">Guests answer directly on the invitation. You can see their names, who is attending and how many seats they need, then download the guest list whenever you like.</p>
           <button class="btn secondary" type="button" id="openFullPreview">View full invitation</button>
+          <p class="hint centered">Review the full preview carefully. Your website is published from this final version.</p>
           <label class="legal-consent"><input data-field="legalConsent" type="checkbox"> <span>I agree to the <a href="terms.html" target="_blank">Terms of Service</a> and confirm that I have read the <a href="privacy.html" target="_blank">Privacy Policy</a>.</span></label>
           <button class="btn purchase" type="button" id="payAndPublish">Pay €29 &amp; publish</button>
           <p class="hint centered">Secure checkout. Your invitation is published automatically after payment.</p>
@@ -531,7 +561,7 @@ Your presence would mean more to us than we can say, and we would be so happy to
   <script src="builder-config.js"></script>
   <script src="vendor/jszip.min.js"></script>
   <script>
-    const stepOrder = ["basics", "location", "design", "rsvp", "extras", "publish"];
+    const stepOrder = ["basics", "location", "design", "guests", "publish"];
     const storeKey = "wedding-invitation-builder-v3";
     const builderLanguageKey = "wedding-invitation-builder-language";
     const builderTranslations = {
@@ -675,8 +705,9 @@ Your presence would mean more to us than we can say, and we would be so happy to
       "View full invitation":"Komplette Einladung ansehen", "Full invitation preview":"Vollständige Einladungsvorschau", "Close preview":"Vorschau schließen",
       "View preview":"Vorschau ansehen",
       "Currency":"Währung",
+      "Please accept the Terms of Service and Privacy Policy first.":"Bitte akzeptiert zuerst die Nutzungsbedingungen und bestätigt die Datenschutzerklärung.",
       "Pay $29 & publish":"29 $ bezahlen und veröffentlichen",
-      "One payment. No designer fees. No printing. No rebuilding every time a detail changes.":"Einmal zahlen. Keine Designagentur. Keine Druckkosten. Kein Neubeginn bei jeder Änderung.", "DreamVite stays interactive and up to date, so guests can reply, navigate and find everything in one beautiful place.":"DreamVite bleibt interaktiv und aktuell: Gäste können antworten, navigieren und alle Informationen an einem schönen Ort finden."
+      "One payment. No designer fees. No printing. One clear place for every wedding detail.":"Einmal zahlen. Keine Designagentur. Keine Druckkosten. Alle Hochzeitsdetails an einem Ort.", "DreamVite keeps the guest experience simple: reply, navigate and find everything in one beautiful place.":"DreamVite macht es Gästen einfach: antworten, navigieren und alle Informationen an einem schönen Ort finden.", "Review the full preview carefully. Your website is published from this final version.":"Prüft die vollständige Vorschau sorgfältig. Genau diese finale Version wird veröffentlicht."
     });
     Object.assign(builderTranslations.es, {
       "Optional. Show only the methods the couple wants to share.":"Opcional. Mostrad solo las opciones que la pareja quiera compartir.", "Gift message":"Mensaje sobre los regalos", "Account holder":"Titular de la cuenta", "PayPal or payment link":"PayPal o enlace de pago", "Gift registry or wish-list link":"Lista de regalos o deseos", "These details become publicly visible to anyone with the invitation link. DreamVite does not process gift payments.":"Estos datos serán visibles para quien tenga el enlace. DreamVite no procesa los pagos de regalos.",
@@ -692,8 +723,9 @@ Your presence would mean more to us than we can say, and we would be so happy to
       "View full invitation":"Ver invitación completa", "Full invitation preview":"Vista previa completa", "Close preview":"Cerrar vista previa",
       "View preview":"Ver vista previa",
       "Currency":"Moneda",
+      "Please accept the Terms of Service and Privacy Policy first.":"Aceptad primero los términos de servicio y confirmad la política de privacidad.",
       "Pay $29 & publish":"Pagar 29 $ y publicar",
-      "One payment. No designer fees. No printing. No rebuilding every time a detail changes.":"Un solo pago. Sin costes de diseñador, impresión ni rehacerlo todo con cada cambio.", "DreamVite stays interactive and up to date, so guests can reply, navigate and find everything in one beautiful place.":"DreamVite se mantiene interactivo y actualizado para que los invitados respondan y encuentren todo en un solo lugar."
+      "One payment. No designer fees. No printing. One clear place for every wedding detail.":"Un solo pago. Sin costes de diseñador ni impresión. Todos los detalles en un solo lugar.", "DreamVite keeps the guest experience simple: reply, navigate and find everything in one beautiful place.":"DreamVite facilita la experiencia: responder, navegar y encontrarlo todo en un solo lugar.", "Review the full preview carefully. Your website is published from this final version.":"Revisad con atención la vista previa completa. Esta versión final será la que se publique."
     });
     Object.assign(builderTranslations.ru, {
       "Optional. Show only the methods the couple wants to share.":"Необязательно. Покажите только те варианты, которыми пара хочет поделиться.", "Gift message":"Текст о подарках", "Account holder":"Владелец счёта", "PayPal or payment link":"PayPal или платёжная ссылка", "Gift registry or wish-list link":"Список подарков или желаний", "These details become publicly visible to anyone with the invitation link. DreamVite does not process gift payments.":"Эти данные будут видны всем, у кого есть ссылка. DreamVite не обрабатывает подарочные платежи.",
@@ -709,8 +741,30 @@ Your presence would mean more to us than we can say, and we would be so happy to
       "View full invitation":"Посмотреть всё приглашение", "Full invitation preview":"Полный предпросмотр", "Close preview":"Закрыть предпросмотр",
       "View preview":"Открыть предпросмотр",
       "Currency":"Валюта",
+      "Please accept the Terms of Service and Privacy Policy first.":"Сначала примите условия использования и подтвердите ознакомление с политикой конфиденциальности.",
       "Pay $29 & publish":"Оплатить 29 $ и опубликовать",
-      "One payment. No designer fees. No printing. No rebuilding every time a detail changes.":"Один платёж. Без расходов на дизайнера, печать и переделку при каждом изменении.", "DreamVite stays interactive and up to date, so guests can reply, navigate and find everything in one beautiful place.":"DreamVite остаётся интерактивным и актуальным, чтобы гости могли ответить и найти всё в одном месте."
+      "One payment. No designer fees. No printing. One clear place for every wedding detail.":"Один платёж. Без расходов на дизайнера и печать. Все свадебные детали в одном месте.", "DreamVite keeps the guest experience simple: reply, navigate and find everything in one beautiful place.":"DreamVite упрощает всё для гостей: ответить, проложить маршрут и найти информацию в одном месте.", "Review the full preview carefully. Your website is published from this final version.":"Внимательно проверьте полный предпросмотр. Будет опубликована именно эта финальная версия."
+    });
+    Object.assign(builderTranslations.de, {
+      "Your wedding invitation. Ready in 5 steps.":"Eure Hochzeitseinladung. In 5 Schritten fertig.", "Create a beautiful wedding website with guest replies, maps, music and a QR code. One link, one payment.":"Erstellt eine wunderschöne Hochzeitswebsite mit Gästeliste, Maps, Musik und QR-Code. Ein Link, eine Zahlung.",
+      "More than an invitation. Your entire wedding in one link.":"Eure Hochzeit. Ein Link. Alles drin.",
+      "Let's create your invitation.":"Gestaltet jetzt eure Einladung.", "Start with the essentials. Everything marked optional can be skipped and added later.":"Beginnt mit dem Wichtigsten. Alles mit ‚Optional‘ könnt ihr überspringen und später ergänzen.",
+      "1. Your story":"1. Eure Geschichte", "2. Place & travel":"2. Ort & Anreise", "4. Guests & extras":"4. Gäste & Extras", "5. Review & publish":"5. Prüfen & veröffentlichen",
+      "Optional · English is included":"Optional · Englisch inklusive", "Optional · Add the timeline later":"Optional · Ablauf später ergänzen", "Optional · Parking and arrival notes":"Optional · Parken und Anreise", "Optional · Recommend nearby hotels":"Optional · Hotels empfehlen", "Photos & music":"Fotos & Musik", "Optional · Personalize the atmosphere":"Optional · Atmosphäre personalisieren", "Optional · Add colors and wording":"Optional · Farben und Text ergänzen", "Guest form options":"Optionale Gästefelder", "Optional · Keep it simple or ask for more":"Optional · Einfach halten oder mehr fragen", "Choose a complete style first. You can adjust colors and add personal photos afterwards.":"Wählt zuerst einen vollständigen Stil. Farben und persönliche Fotos könnt ihr danach anpassen."
+    });
+    Object.assign(builderTranslations.es, {
+      "Your wedding invitation. Ready in 5 steps.":"Vuestra invitación. Lista en 5 pasos.", "Create a beautiful wedding website with guest replies, maps, music and a QR code. One link, one payment.":"Cread una preciosa web de boda con respuestas, mapas, música y código QR. Un enlace, un pago.",
+      "More than an invitation. Your entire wedding in one link.":"Vuestra boda. Un enlace. Todo incluido.",
+      "Let's create your invitation.":"Cread ahora vuestra invitación.", "Start with the essentials. Everything marked optional can be skipped and added later.":"Empezad por lo esencial. Todo lo opcional se puede omitir y añadir después.",
+      "1. Your story":"1. Vuestra historia", "2. Place & travel":"2. Lugar y viaje", "4. Guests & extras":"4. Invitados y extras", "5. Review & publish":"5. Revisar y publicar",
+      "Optional · English is included":"Opcional · Inglés incluido", "Optional · Add the timeline later":"Opcional · Añadir el horario después", "Optional · Parking and arrival notes":"Opcional · Llegada y aparcamiento", "Optional · Recommend nearby hotels":"Opcional · Recomendar hoteles", "Photos & music":"Fotos y música", "Optional · Personalize the atmosphere":"Opcional · Personalizar el ambiente", "Optional · Add colors and wording":"Opcional · Añadir colores y texto", "Guest form options":"Opciones del formulario", "Optional · Keep it simple or ask for more":"Opcional · Simple o con más preguntas", "Choose a complete style first. You can adjust colors and add personal photos afterwards.":"Elegid primero un estilo completo. Después podéis ajustar colores y añadir fotos."
+    });
+    Object.assign(builderTranslations.ru, {
+      "Your wedding invitation. Ready in 5 steps.":"Свадебное приглашение. Готово за 5 шагов.", "Create a beautiful wedding website with guest replies, maps, music and a QR code. One link, one payment.":"Создайте красивый свадебный сайт с ответами гостей, картами, музыкой и QR-кодом. Одна ссылка, один платёж.",
+      "More than an invitation. Your entire wedding in one link.":"Ваша свадьба. Одна ссылка. Всё внутри.",
+      "Let's create your invitation.":"Создайте своё приглашение.", "Start with the essentials. Everything marked optional can be skipped and added later.":"Начните с главного. Всё необязательное можно пропустить и добавить позже.",
+      "1. Your story":"1. Ваша история", "2. Place & travel":"2. Место и дорога", "4. Guests & extras":"4. Гости и дополнения", "5. Review & publish":"5. Проверка и публикация",
+      "Optional · English is included":"Необязательно · Английский включён", "Optional · Add the timeline later":"Необязательно · Добавить программу", "Optional · Parking and arrival notes":"Необязательно · Парковка и прибытие", "Optional · Recommend nearby hotels":"Необязательно · Рекомендовать отели", "Photos & music":"Фото и музыка", "Optional · Personalize the atmosphere":"Необязательно · Настроить атмосферу", "Optional · Add colors and wording":"Необязательно · Добавить цвета и текст", "Guest form options":"Поля формы для гостей", "Optional · Keep it simple or ask for more":"Необязательно · Просто или подробнее", "Choose a complete style first. You can adjust colors and add personal photos afterwards.":"Сначала выберите готовый стиль. Затем настройте цвета и добавьте фотографии."
     });
     const suggestionValues = {
       de: {
@@ -786,6 +840,7 @@ Your presence would mean more to us than we can say, and we would be so happy to
       builderLanguage = ["en", "de", "es", "ru"].includes(language) ? language : "en";
       localStorage.setItem(builderLanguageKey, builderLanguage);
       translateBuilder();
+      showStep(currentStep);
     }
 
     function setLocalizedText(element, english) {
@@ -945,6 +1000,10 @@ Your presence would mean more to us than we can say, and we would be so happy to
     const fieldValue = (name) => fields[name]?.type === "checkbox" ? fields[name].checked : (fields[name]?.value || "").trim();
     const validUrl = (value) => { try { const url = new URL(value); return ["http:", "https:"].includes(url.protocol) ? value : "#"; } catch { return "#"; } };
     const slugify = (value) => value.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 63);
+    function updateSlugExample() {
+      const slug = slugify(fields.siteSlug.value) || "your-wedding";
+      document.getElementById("siteSlugExample").textContent = `https://${slug}.netlify.app`;
+    }
 
     function renderTimelineRows() {
       const root = document.getElementById("timelineRows");
@@ -1198,6 +1257,7 @@ const translations=${JSON.stringify(activeTranslations)};function setLanguage(la
         if (event.target.dataset.field === "firstName" || event.target.dataset.field === "secondName") {
           fields.siteSlug.value = slugify(`${fields.firstName.value}-and-${fields.secondName.value}`);
         }
+        if (["firstName", "secondName", "siteSlug"].includes(event.target.dataset.field)) updateSlugExample();
         updatePreview();
       } else syncRepeaterInput(event.target);
     });
@@ -1242,6 +1302,11 @@ const translations=${JSON.stringify(activeTranslations)};function setLanguage(la
       document.querySelectorAll(".panel").forEach((panel) => panel.classList.toggle("active", panel.dataset.panel === stepOrder[currentStep]));
       document.getElementById("previousStep").disabled = currentStep === 0;
       document.getElementById("nextStep").disabled = currentStep === stepOrder.length - 1;
+      const activeButton = document.querySelector(`.step[data-step="${stepOrder[currentStep]}"]`);
+      const stepName = activeButton?.textContent.trim().replace(/^\d+\.\s*/, "") || "";
+      document.getElementById("mobileStepCount").textContent = `${currentStep + 1} / ${stepOrder.length}`;
+      document.getElementById("mobileStepName").textContent = stepName;
+      document.getElementById("mobileProgressBar").style.width = `${((currentStep + 1) / stepOrder.length) * 100}%`;
     }
     document.querySelectorAll(".step").forEach((button) => button.addEventListener("click", () => showStep(stepOrder.indexOf(button.dataset.step))));
     document.getElementById("previousStep").addEventListener("click", () => showStep(currentStep - 1));
@@ -1332,7 +1397,7 @@ const translations=${JSON.stringify(activeTranslations)};function setLanguage(la
     document.getElementById("payAndPublish").addEventListener("click", async () => {
       const config = currentConfig();
       if (!config.siteSlug) return publishStatus(uiText("Choose a website name first."), "error");
-      if (!config.legalConsent) return publishStatus("Please accept the Terms of Service and Privacy Policy first.", "error");
+      if (!config.legalConsent) return publishStatus(uiText("Please accept the Terms of Service and Privacy Policy first."), "error");
       const button = document.getElementById("payAndPublish");
       button.disabled = true; publishedLink.classList.remove("visible");
       try {
@@ -1361,7 +1426,7 @@ const translations=${JSON.stringify(activeTranslations)};function setLanguage(la
 
     loadLocal();
     renderTimelineRows(); renderHotelRows(); renderColorRows(); renderDesignChoices(); updateTranslationFields(); updateOptionalFields();
-    showStep(0); setBuilderLanguage(builderLanguage); updateCurrency(fieldValue("currency")); updatePreview();
+    showStep(0); setBuilderLanguage(builderLanguage); updateCurrency(fieldValue("currency")); updateSlugExample(); updatePreview();
   </script>
 </body>
 </html>

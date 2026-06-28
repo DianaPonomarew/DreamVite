@@ -31,12 +31,15 @@ export default async (request) => {
   const checkoutLocale = supportedLocales.has(config.checkoutLocale) ? config.checkoutLocale : "en";
 
   const draftId = randomUUID();
+  const accessKey = randomUUID();
   const drafts = getStore("invitation-drafts");
   await drafts.setJSON(draftId, {
     zipBase64,
     siteSlug: config.siteSlug,
     couple: `${config.firstName || ""} & ${config.secondName || ""}`.trim(),
     currency,
+    accessKey,
+    locale: checkoutLocale,
     createdAt: new Date().toISOString(),
     status: "awaiting_payment"
   });
@@ -54,7 +57,7 @@ export default async (request) => {
         attributes: {
           checkout_data: { custom: { draft_id: draftId } },
           product_options: {
-            redirect_url: `${siteUrl}/success.html?draft=${encodeURIComponent(draftId)}`,
+            redirect_url: `${siteUrl}/success.html?draft=${encodeURIComponent(draftId)}&key=${encodeURIComponent(accessKey)}&lang=${encodeURIComponent(checkoutLocale)}`,
             enabled_variants: [Number(variantId)]
           },
           checkout_options: { locale: checkoutLocale }

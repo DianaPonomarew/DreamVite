@@ -52,9 +52,9 @@ Subscribe it to `order_created` and use the same signing secret as `LEMON_SQUEEZ
 
 ## Customer websites and RSVPs
 
-Each payment creates a separate Netlify website. Its RSVP form appears in that site's **Forms** section and can be exported as CSV.
+Each payment creates a separate Netlify website. Its RSVP form appears in that site's **Forms** section. DreamVite also gives the customer a private guest-list link after publishing, including attendance totals, confirmed seats and CSV download.
 
-The customer does not need a Netlify account and never sees your Netlify token.
+The customer does not need a Netlify account and never sees your Netlify token. Ask customers to bookmark their private guest-list link and never share it with guests.
 
 Use customer-friendly wording:
 
@@ -68,4 +68,5 @@ Use customer-friendly wording:
 - Add your legal pages, privacy policy, refund policy, terms and business details.
 - Test one real low-price checkout end to end.
 - Confirm the webhook publishes a site and its RSVP form is detected.
+- Submit one test reply and confirm it appears in the customer's private guest list and CSV.
 - Decide what happens after the included 12 months of hosting.

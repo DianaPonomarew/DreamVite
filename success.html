@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Publishing your invitation</title>
   <style>
-    *{box-sizing:border-box}body{min-height:100vh;margin:0;display:grid;place-items:center;padding:24px;background:#f4f2ee;color:#302d2b;font-family:Inter,Arial,sans-serif}.card{width:min(520px,100%);padding:34px;border:1px solid #ddd7d0;border-radius:10px;background:#fff;text-align:center}.mark{width:48px;height:48px;margin:0 auto 18px;display:grid;place-items:center;border-radius:50%;background:#eaf0ea;color:#4f6754;font-weight:800}.card h1{margin:0;font:600 40px/1 "Cormorant Garamond",Georgia,serif}.card p{color:#716b66;line-height:1.6}.link{display:none;margin-top:20px;padding:13px;border-radius:6px;background:#596b5d;color:#fff;text-decoration:none;font-weight:700;word-break:break-all}.link.visible{display:block}.error{color:#994848}.qr{display:none;margin-top:24px;padding-top:22px;border-top:1px solid #e4ded6}.qr.visible{display:block}.qr h2{margin:0 0 6px;font:600 29px/1 "Cormorant Garamond",Georgia,serif}.qr canvas,.qr img{margin:15px auto;padding:8px;background:#fff;border:1px solid #ddd7d0}.download{display:inline-block;padding:10px 13px;border:1px solid #596b5d;border-radius:6px;color:#596b5d;background:#fff;font-weight:700;cursor:pointer}
+    *{box-sizing:border-box}body{min-height:100vh;margin:0;display:grid;place-items:center;padding:24px;background:#f4f2ee;color:#302d2b;font-family:Inter,Arial,sans-serif}.card{width:min(560px,100%);padding:34px;border:1px solid #ddd7d0;border-radius:10px;background:#fff;text-align:center}.mark{width:48px;height:48px;margin:0 auto 18px;display:grid;place-items:center;border-radius:50%;background:#eaf0ea;color:#4f6754;font-weight:800}.card h1{margin:0;font:600 40px/1 "Cormorant Garamond",Georgia,serif}.card p{color:#716b66;line-height:1.6}.link{display:none;margin-top:20px;padding:13px;border-radius:6px;background:#596b5d;color:#fff;text-decoration:none;font-weight:700;word-break:break-all}.link.visible{display:block}.error{color:#994848}.qr,.dashboard{display:none;margin-top:24px;padding-top:22px;border-top:1px solid #e4ded6}.qr.visible,.dashboard.visible{display:block}.qr h2,.dashboard h2{margin:0 0 6px;font:600 29px/1 "Cormorant Garamond",Georgia,serif}.qr canvas,.qr img{margin:15px auto;padding:8px;background:#fff;border:1px solid #ddd7d0}.download,.dashboard-link{display:inline-block;padding:10px 13px;border:1px solid #596b5d;border-radius:6px;color:#596b5d;background:#fff;font-weight:700;cursor:pointer;text-decoration:none}.private-note{font-size:12px}
   </style>
 </head>
 <body>
@@ -15,31 +15,52 @@
     <p id="message">Payment received. Your personal website is being prepared now.</p>
     <a class="link" id="link" target="_blank" rel="noopener"></a>
     <section class="qr" id="qrSection">
-      <h2>Your invitation QR code</h2>
-      <p>Download it for printed cards, welcome signs or table stationery.</p>
+      <h2 id="qrTitle">Your invitation QR code</h2>
+      <p id="qrCopy">Download it for printed cards, welcome signs or table stationery.</p>
       <div id="qrCode"></div>
       <button class="download" type="button" id="downloadQr">Download QR code</button>
+    </section>
+    <section class="dashboard" id="dashboardSection">
+      <h2 id="dashboardTitle">Your private guest list</h2>
+      <p id="dashboardCopy">See replies, attendance and seat totals whenever you need them.</p>
+      <a class="dashboard-link" id="dashboardLink">Open guest list</a>
+      <p class="private-note" id="privateNote">Keep this private link. Only you should use it.</p>
     </section>
   </main>
   <script src="vendor/qrcode.min.js"></script>
   <script>
-    const draft = new URLSearchParams(location.search).get("draft");
+    const params = new URLSearchParams(location.search);
+    const draft = params.get("draft");
+    const accessKey = params.get("key");
+    const language = ["en","de","es","ru"].includes(params.get("lang")) ? params.get("lang") : "en";
+    const translations = {
+      de:{publishing:"Deine Einladung wird veröffentlicht",waiting:"Zahlung erhalten. Deine persönliche Website wird jetzt vorbereitet.",live:"Deine Einladung ist online",ready:"Deine persönliche Website ist bereit zum Teilen.",qr:"QR-Code für eure Einladung",qrCopy:"Für gedruckte Karten, Willkommensschilder oder Tischkarten herunterladen.",download:"QR-Code herunterladen",guest:"Eure private Gästeliste",guestCopy:"Zusagen, Absagen und die Anzahl der Plätze jederzeit ansehen.",open:"Gästeliste öffnen",private:"Bewahrt diesen privaten Link sicher auf. Nur ihr solltet ihn verwenden.",missing:"Der private Einladungszugang fehlt.",check:"Wir müssen etwas prüfen"},
+      es:{publishing:"Publicando vuestra invitación",waiting:"Pago recibido. Estamos preparando vuestra web personal.",live:"Vuestra invitación ya está online",ready:"La web está lista para compartir con los invitados.",qr:"Código QR de vuestra invitación",qrCopy:"Descargadlo para tarjetas impresas, carteles o papelería de mesa.",download:"Descargar código QR",guest:"Vuestra lista privada de invitados",guestCopy:"Consultad respuestas, asistencia y número de plazas cuando queráis.",open:"Abrir lista de invitados",private:"Guardad este enlace privado. Solo vosotros debéis utilizarlo.",missing:"Falta el acceso privado a la invitación.",check:"Tenemos que comprobar algo"},
+      ru:{publishing:"Публикуем ваше приглашение",waiting:"Оплата получена. Мы готовим ваш персональный сайт.",live:"Ваше приглашение опубликовано",ready:"Сайт готов, теперь им можно поделиться с гостями.",qr:"QR-код приглашения",qrCopy:"Скачайте его для печатных карточек, табличек или декора столов.",download:"Скачать QR-код",guest:"Ваш закрытый список гостей",guestCopy:"Просматривайте ответы, подтверждения и количество мест в любое время.",open:"Открыть список гостей",private:"Сохраните эту приватную ссылку и не передавайте её гостям.",missing:"Отсутствует приватный доступ к приглашению.",check:"Нужно кое-что проверить"}
+    };
+    const t=(key,fallback)=>translations[language]?.[key]||fallback;
     const title = document.getElementById("title");
     const message = document.getElementById("message");
     const mark = document.getElementById("mark");
     const link = document.getElementById("link");
     const qrSection = document.getElementById("qrSection");
     const qrCode = document.getElementById("qrCode");
+    const dashboardSection = document.getElementById("dashboardSection");
+    const dashboardLink = document.getElementById("dashboardLink");
+    title.textContent=t("publishing","Publishing your invitation");message.textContent=t("waiting","Payment received. Your personal website is being prepared now.");
+    document.getElementById("qrTitle").textContent=t("qr","Your invitation QR code");document.getElementById("qrCopy").textContent=t("qrCopy","Download it for printed cards, welcome signs or table stationery.");document.getElementById("downloadQr").textContent=t("download","Download QR code");
+    document.getElementById("dashboardTitle").textContent=t("guest","Your private guest list");document.getElementById("dashboardCopy").textContent=t("guestCopy","See replies, attendance and seat totals whenever you need them.");dashboardLink.textContent=t("open","Open guest list");document.getElementById("privateNote").textContent=t("private","Keep this private link. Only you should use it.");
     async function check() {
-      if (!draft) return fail("Invitation reference is missing.");
+      if (!draft || !accessKey) return fail(t("missing","Private invitation access is missing."));
       try {
-        const response = await fetch(`/.netlify/functions/publish-status?draft=${encodeURIComponent(draft)}`);
+        const response = await fetch(`/.netlify/functions/publish-status?draft=${encodeURIComponent(draft)}&key=${encodeURIComponent(accessKey)}`);
         const result = await response.json();
         if (!response.ok) throw new Error(result.error || "Could not check publishing status.");
         if (result.status === "published") {
-          mark.textContent = "OK"; title.textContent = "Your invitation is live";
-          message.textContent = "Your personal website is ready to share with your guests.";
+          mark.textContent = "OK"; title.textContent = t("live","Your invitation is live");
+          message.textContent = t("ready","Your personal website is ready to share with your guests.");
           link.href = result.url; link.textContent = result.url; link.classList.add("visible");
+          dashboardLink.href = result.dashboardUrl; dashboardSection.classList.add("visible");
           if (window.QRCode) {
             new QRCode(qrCode, { text: result.url, width: 190, height: 190, colorDark: "#302d2b", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.H });
             qrSection.classList.add("visible");
@@ -50,7 +71,7 @@
         setTimeout(check, 2500);
       } catch (error) { setTimeout(check, 3500); }
     }
-    function fail(text) { mark.textContent = "!"; title.textContent = "We need to check something"; message.textContent = text; message.className = "error"; }
+    function fail(text) { mark.textContent = "!"; title.textContent = t("check","We need to check something"); message.textContent = text; message.className = "error"; }
     document.getElementById("downloadQr").addEventListener("click", () => {
       const source = qrCode.querySelector("canvas") || qrCode.querySelector("img");
       if (!source) return;
