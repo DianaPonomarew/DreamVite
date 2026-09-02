@@ -161,6 +161,11 @@ function setConciergeStep(index) {
   if (conciergeNext) conciergeNext.style.display = conciergeIndex === conciergeQuestions.length - 1 ? 'none' : 'inline-flex';
   if (conciergeSubmit) conciergeSubmit.style.display = conciergeIndex === conciergeQuestions.length - 1 ? 'inline-flex' : 'none';
   conciergeActions?.classList.toggle('is-final-step', conciergeIndex === conciergeQuestions.length - 1);
+  const rail = document.querySelector('[data-concierge-rail]');
+  if (rail) {
+    const progress = ((conciergeIndex + 1) / conciergeQuestions.length) * 100;
+    rail.style.width = `${progress}%`;
+  }
 }
 
 function canLeaveConciergeStep() {
@@ -235,6 +240,35 @@ conciergeForm?.addEventListener('change', event => {
   }
   if (target.name === 'environments' || target.name === 'support') updatePricingGuidance();
 });
+/* ---------------------------------- Concierge confirmation modal --------- */
+const conciergeModal = document.querySelector('[data-concierge-modal]');
+let conciergeModalReturnFocus = null;
+
+function closeConciergeModal() {
+  if (!conciergeModal || conciergeModal.hidden) return;
+  conciergeModal.hidden = true;
+  document.body.classList.remove('concierge-modal-open');
+  conciergeModalReturnFocus?.focus?.();
+  conciergeModalReturnFocus = null;
+}
+
+function openConciergeModal(inquiryId) {
+  if (!conciergeModal) return;
+  const reference = conciergeModal.querySelector('[data-concierge-modal-reference]');
+  if (reference) reference.textContent = inquiryId ? `Inquiry reference: ${inquiryId}` : '';
+  conciergeModalReturnFocus = document.activeElement;
+  conciergeModal.hidden = false;
+  document.body.classList.add('concierge-modal-open');
+  conciergeModal.querySelector('.concierge-modal-button')?.focus();
+}
+
+conciergeModal?.querySelectorAll('[data-concierge-modal-close]').forEach(node => {
+  node.addEventListener('click', closeConciergeModal);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeConciergeModal();
+});
+
 conciergeForm?.addEventListener('submit', event => {
   event.preventDefault();
   if (!canLeaveConciergeStep()) return;
@@ -292,6 +326,7 @@ conciergeForm?.addEventListener('submit', event => {
       const reference = conciergeForm.querySelector('[data-success-reference]');
       if (reference) reference.textContent = `Inquiry reference: ${confirmedInquiryId}`;
       if (success) success.hidden = false;
+      openConciergeModal(confirmedInquiryId);
       success?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     })
     .catch(error => {
@@ -302,8 +337,8 @@ conciergeForm?.addEventListener('submit', event => {
       const note = conciergeForm.querySelector('.concierge-submit-note');
       if (note) {
         note.textContent = error?.message === 'Email service is not configured.'
-          ? 'Email delivery is not connected on Vercel yet. Add the Resend environment variables, redeploy, and this request will send automatically.'
-          : 'Email delivery did not complete. Please try once more or email atelier@liaarmonia.com with your answers.';
+          ? 'The atelier email connection is not configured in Vercel yet. Add RESEND_API_KEY, PRIVATE_INQUIRY_TO and RESEND_FROM, then redeploy.'
+          : 'The request could not be sent. Please email atelier@liaarmonia.com and include your answers.';
       }
     });
 });
