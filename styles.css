@@ -10881,3 +10881,318 @@ img,video{
   background:#f0ddc6;
   color:#070706;
 }
+
+/* ============================================================
+   Fixes from live screenshots — 20260902b
+   ============================================================ */
+
+/* --- Homepage hero: the two CTAs sat on different baselines -------------
+   .visual-atelier .enter-worlds (earlier in this file) forces
+   margin-top:30px!important, which pushed the first link down while the
+   second stayed put, and gave the two links different underline offsets.
+   Neutralise it inside the hero action row only.                        */
+.visual-atelier .gallery-hero-copy .launch-hero-actions{
+  display:flex!important;
+  align-items:flex-end!important;
+  flex-wrap:wrap!important;
+  gap:clamp(20px,2.4vw,34px)!important;
+  margin-top:34px!important;
+}
+.visual-atelier .gallery-hero-copy .launch-hero-actions>a,
+.visual-atelier .gallery-hero-copy .launch-hero-actions .enter-worlds{
+  margin:0!important;
+  min-height:0!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  padding:0 0 10px!important;
+  border:0!important;
+  border-bottom:1px solid rgba(246,239,228,.32)!important;
+  background:transparent!important;
+  color:rgba(246,239,228,.78)!important;
+  font:500 10px/1 var(--sans)!important;
+  letter-spacing:.2em!important;
+  text-transform:uppercase!important;
+  text-decoration:none!important;
+  white-space:nowrap!important;
+  transition:color .3s ease,border-color .3s ease!important;
+}
+/* Primary of the two reads brighter, not bigger */
+.visual-atelier .gallery-hero-copy .launch-hero-actions .enter-worlds{
+  color:#f6efe4!important;
+  border-bottom-color:rgba(246,239,228,.75)!important;
+}
+.visual-atelier .gallery-hero-copy .launch-hero-actions>a:hover{
+  color:#f0ddc6!important;
+  border-bottom-color:#f0ddc6!important;
+}
+@media(max-width:640px){
+  .visual-atelier .gallery-hero-copy .launch-hero-actions{
+    align-items:flex-start!important;
+    flex-direction:column!important;
+    gap:16px!important;
+  }
+}
+
+/* --- Concierge action bar: force the label to sit inside its box -------- */
+.wedding-design-page .concierge-actions button{
+  box-sizing:border-box!important;
+  height:auto!important;
+  line-height:1.1!important;
+  padding-top:20px!important;
+  padding-bottom:20px!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+}
+.wedding-design-page .concierge-actions [data-concierge-prev]{
+  padding-top:18px!important;
+  padding-bottom:18px!important;
+}
+
+/* --- Decorative diamond overlapped the input field --------------------- */
+.wedding-design-page .concierge-question::after{
+  right:clamp(10px,1.6vw,22px)!important;
+  bottom:clamp(10px,1.6vw,22px)!important;
+  width:84px!important;
+  height:84px!important;
+  border-color:rgba(216,186,145,.07)!important;
+  z-index:0!important;
+}
+.wedding-design-page .concierge-question>*{
+  position:relative;
+  z-index:1;
+}
+
+/* --- The standing note under the form read like a confirmation ---------
+   It is now hidden by default and only revealed by app.js when a
+   submission actually fails, as an error message.                       */
+.wedding-design-page .concierge-submit-note{
+  display:none!important;
+}
+.wedding-design-page .concierge-submit-note.is-visible{
+  display:block!important;
+  margin-top:18px!important;
+  color:#e5b8a4!important;
+  font:400 13px/1.7 var(--sans)!important;
+}
+
+/* ============================================================
+   TYPOGRAPHIC REFINEMENT — 20260902b
+   ------------------------------------------------------------
+   Findings from auditing the stylesheet:
+
+   • 158 declarations at 10px and 43 at 11px. Tracked micro-caps
+     are correct for this register, but they were also carrying
+     text meant to be read, not scanned.
+   • Roughly twenty distinct body sizes (8,9,10,11,12,13,14,15,
+     16,17,18,20,22…) with no relationship between them.
+   • Forty-plus separate clamp() display sizes.
+   • Body copy at 12–13px against display type up to 72px — a
+     ratio of nearly 6:1, which reads as two unrelated designs.
+
+   The fix is a modular scale (≈1.25) tied to one set of tokens,
+   applied where text is read rather than scanned.
+   ============================================================ */
+
+:root{
+  /* Micro — tracked capitals, for labels and eyebrows only */
+  --t-micro:11px;
+  --t-micro-track:.24em;
+  /* Reading sizes */
+  --t-small:13.5px;
+  --t-body:15.5px;
+  --t-lead:18px;
+  /* Display steps */
+  --t-h3:clamp(30px,2.9vw,44px);
+  --t-h2:clamp(38px,3.8vw,58px);
+  --t-h1:clamp(48px,5.4vw,84px);
+  /* Vertical rhythm */
+  --lh-body:1.75;
+  --lh-lead:1.65;
+  --lh-display:1.04;
+  /* Measure — keeps lines under ~72 characters */
+  --measure:64ch;
+  --measure-tight:52ch;
+}
+
+/* --- Reading text ------------------------------------------------------
+   Only paragraphs inside prose contexts. Labels, chips, nav and buttons
+   keep their tracked micro-caps.                                        */
+.wedding-design-page .concierge-question>p,
+.wedding-design-page .private-client-intro p,
+.launch-success-shell>p,
+.simple-inquiry-copy>p{
+  font-size:var(--t-body)!important;
+  line-height:var(--lh-body)!important;
+  letter-spacing:0!important;
+  max-width:var(--measure)!important;
+  text-transform:none!important;
+}
+
+/* Long explanatory copy was set at 12px — the hardest text on the site
+   to read, and the text that most needs reading.                       */
+.wedding-design-page .concierge-guidance p,
+.wedding-design-page .private-chat-form>p:not(.concierge-submit-note){
+  font-size:var(--t-small)!important;
+  line-height:1.7!important;
+  max-width:var(--measure)!important;
+}
+
+/* --- Concierge question card ------------------------------------------
+   The headline ran to 72px against 15px body and wrapped to three lines,
+   and the card was locked to 620px tall, which left the large empty gap
+   above the action bar.                                                 */
+.wedding-design-page .concierge-question{
+  min-height:clamp(340px,42vh,460px)!important;
+  padding:clamp(30px,3.4vw,48px)!important;
+}
+.wedding-design-page .concierge-question h3{
+  font-size:var(--t-h3)!important;
+  line-height:1.08!important;
+  letter-spacing:0!important;
+  max-width:var(--measure-tight)!important;
+  margin:0 0 14px!important;
+}
+.wedding-design-page .concierge-question>p{
+  margin:0 0 28px!important;
+}
+.wedding-design-page .question-count{
+  font-size:var(--t-micro)!important;
+  letter-spacing:var(--t-micro-track)!important;
+  margin:0 0 20px!important;
+  opacity:.75;
+}
+
+/* Field labels and inputs: the label was the same size as the value,
+   so the two competed. The value now leads.                            */
+.wedding-design-page .private-chat-form label{
+  font-size:10.5px!important;
+  letter-spacing:.2em!important;
+}
+.wedding-design-page .private-chat-form input,
+.wedding-design-page .private-chat-form select,
+.wedding-design-page .private-chat-form textarea{
+  font-size:16px!important;      /* 16px also stops iOS zooming on focus */
+  line-height:1.5!important;
+  min-height:56px!important;
+}
+.wedding-design-page .private-chat-form .check{
+  font-size:var(--t-small)!important;
+  line-height:1.6!important;
+  gap:12px!important;
+  max-width:var(--measure)!important;
+}
+
+/* Answer chips were 10px caps at .22em — legible as labels, but these
+   are choices people read. Slightly larger, slightly less tracked.     */
+.wedding-design-page .answer-chips span{
+  font-size:11px!important;
+  letter-spacing:.16em!important;
+  min-height:58px!important;
+}
+.wedding-design-page .answer-chips{
+  gap:10px!important;
+}
+
+/* Chapter rail */
+.wedding-design-page .concierge-progress button{
+  font-size:10.5px!important;
+  letter-spacing:.18em!important;
+}
+
+/* --- Homepage hero ----------------------------------------------------
+   .18em tracking on a 98px display face opens gaps between letters at
+   large sizes. Tracking should shrink as size grows, not stay fixed.   */
+.visual-atelier .gallery-hero-copy h1{
+  font-size:var(--t-h1)!important;
+  line-height:var(--lh-display)!important;
+  letter-spacing:.1em!important;
+}
+.visual-atelier .gallery-hero-copy .eyebrow,
+.visual-atelier .gallery-hero-copy .kicker{
+  font-size:var(--t-micro)!important;
+  letter-spacing:var(--t-micro-track)!important;
+  line-height:1.8!important;
+}
+.visual-atelier .gallery-hero-copy>p{
+  font-size:var(--t-lead)!important;
+  line-height:var(--lh-lead)!important;
+  max-width:38ch!important;
+  letter-spacing:0!important;
+}
+
+/* --- Navigation -------------------------------------------------------
+   Links sat at 11px untracked while the wordmark used .32em, so the two
+   halves of the bar read as different typefaces.                       */
+.navlinks{
+  font-size:10.5px!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+  gap:clamp(22px,2.6vw,38px)!important;
+}
+
+/* --- Global guardrails ------------------------------------------------ */
+.eyebrow,.kicker{
+  font-size:var(--t-micro)!important;
+  letter-spacing:var(--t-micro-track)!important;
+}
+/* Hyphenation and orphan control for the long serif headlines */
+h1,h2,h3{
+  text-wrap:balance;
+}
+p{
+  text-wrap:pretty;
+}
+
+/* ============================================================
+   SPACING & ALIGNMENT — 20260902b
+   A single spacing scale, so vertical gaps stop being arbitrary.
+   ============================================================ */
+:root{
+  --s-1:8px;
+  --s-2:14px;
+  --s-3:22px;
+  --s-4:34px;
+  --s-5:clamp(44px,5vw,68px);
+  --s-6:clamp(68px,8vw,104px);
+}
+
+/* Concierge column: card, actions and progress rail now sit on one rhythm */
+.wedding-design-page .concierge-progress{
+  margin-bottom:var(--s-3)!important;
+  gap:var(--s-1)!important;
+}
+.wedding-design-page .concierge-actions{
+  margin-top:var(--s-3)!important;
+  gap:var(--s-2)!important;
+}
+.wedding-design-page .concierge-rail{
+  margin-top:var(--s-3)!important;
+}
+
+/* Success modal: match the refined scale */
+.concierge-modal-panel h3{
+  font:300 clamp(34px,3.6vw,50px)/1.06 var(--display)!important;
+  letter-spacing:0!important;
+}
+.concierge-modal-panel p{
+  font-size:var(--t-body)!important;
+  line-height:var(--lh-body)!important;
+  max-width:52ch!important;
+}
+.concierge-modal-secondary{
+  font-size:var(--t-small)!important;
+}
+.concierge-modal-eyebrow,
+.concierge-modal-panel small{
+  font-size:var(--t-micro)!important;
+  letter-spacing:var(--t-micro-track)!important;
+}
+
+/* Footer and legal pages were the smallest text on the site */
+footer p,
+.privacy-shell p,
+.terms-shell p{
+  font-size:var(--t-small)!important;
+  line-height:1.75!important;
+  max-width:var(--measure)!important;
+}

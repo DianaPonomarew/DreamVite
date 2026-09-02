@@ -335,6 +335,8 @@ conciergeForm?.addEventListener('submit', event => {
   if (timestampField) timestampField.value = submittedAt;
   localStorage.setItem('lia-last-inquiry-id', inquiryId);
   localStorage.setItem('lia-last-inquiry-name', conciergeForm.elements.names?.value || '');
+  const submitNote = conciergeForm.querySelector('.concierge-submit-note');
+  submitNote?.classList.remove('is-visible');
   if (conciergeSubmit) {
     conciergeSubmit.disabled = true;
     conciergeSubmit.textContent = 'Sending request...';
@@ -389,6 +391,7 @@ conciergeForm?.addEventListener('submit', event => {
       const note = conciergeForm.querySelector('.concierge-submit-note');
       if (note) {
         note.textContent = `The request could not be sent. Please email ${ATELIER_INBOX} directly and include your answers.`;
+        note.classList.add('is-visible');
       }
     });
 });
