@@ -1,13 +1,12 @@
 # LIA ARMONÍA — Wedding Design Atelier
 
-Static website with serverless email endpoints, deployable to Vercel or Netlify.
 
 ## Documentation
 
 | File | Purpose |
 |---|---|
 | `GIT-UPLOAD.md` | Push to GitHub and connect to Vercel — step by step |
-| `VERCEL-EMAIL-SETUP.md` | Email delivery, environment variables, and the "Not secure" / HTTPS checklist |
+| `MAIL-SETUP.md` | Email delivery, environment variables, and the "Not secure" / HTTPS checklist |
 | `docs/PUBLIC_LAUNCH_CHECKLIST.md` | Pre-launch route and form checklist |
 
 ## Structure
@@ -16,10 +15,7 @@ Static website with serverless email endpoints, deployable to Vercel or Netlify.
 index.html …                 Public pages
 styles.css                   Single stylesheet (cache-busted via ?v=)
 app.js                       Site behaviour incl. the private concierge flow
-api/                         Vercel serverless functions
-netlify/functions/           Netlify equivalents (same logic)
 assets/                      Images and video (~32 MB)
-vercel.json / netlify.toml   Headers, redirects, HSTS
 robots.txt / sitemap.xml     Search indexing
 404.html                     Not-found page
 ```
@@ -32,7 +28,7 @@ to `/api/private-design-consultation`, which emails the complete answers to
 confirmation email, and opens an on-page thank-you modal.
 
 Requires `RESEND_API_KEY`, `PRIVATE_INQUIRY_TO` and `RESEND_FROM` as environment
-variables, plus a verified sending domain in Resend. See `VERCEL-EMAIL-SETUP.md`.
+variables, plus a verified sending domain in Resend. See `MAIL-SETUP.md`.
 
 ## Local preview
 
@@ -40,8 +36,9 @@ variables, plus a verified sending domain in Resend. See `VERCEL-EMAIL-SETUP.md`
 python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000>. The `/api` endpoint does not run under a plain
-static server — use `vercel dev` (or `netlify dev`) to test the form end to end.
+Then open <http://localhost:8000>. The form submits to FormSubmit over HTTPS, so
+it works from a local server too — just be aware that test submissions land in
+the real inbox.
 
 ## Asset versioning
 
