@@ -1,8 +1,1 @@
-{
-  "name": "wedding-invitation-builder",
-  "private": true,
-  "type": "module",
-  "dependencies": {
-    "@netlify/blobs": "^9.1.2"
-  }
-}
+{"name":"lia-armonia-visual-atelier","version":"3.0.0","private":true,"type":"module"}
